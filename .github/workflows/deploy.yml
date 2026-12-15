@@ -11,9 +11,9 @@ jobs:
       - name: Connect to server
         uses: appleboy/ssh-action@v0.1.10
         with:
-          host: ${{ secrets.REGRU_HOST }}
-          username: ${{ secrets.REGRU_USER }}
-          key: ${{ secrets.REGRU_KEY }}
+          host: ${{ secrets.MOZAIKA_HOST }}
+          username: ${{ secrets.MOZAIKA_USER }}
+          key: ${{ secrets.MOZAIKA_KEY }}
           script: |
             # Первая выгрузка (один раз вручную на сервере):
             #cd /var/www/u1538455/data/www/site100.ru/mozaika622/wp-content/themes/mozaika622
