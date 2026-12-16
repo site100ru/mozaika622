@@ -325,3 +325,40 @@ function mozaika_job_time_html( $multiline = true ) {
 $lines = array_map( 'esc_html', $lines );
 return implode( $multiline ? '<br>' : ' ', $lines );
 }
+
+
+/**
+ * Поле «Подпись стиля» у категорий товаров (Товары → Категории).
+ * Выводится рядом с названием на плитке коллекции кухни (woocommerce/archive-kitchen-cat.php).
+ */
+function mozaika_cat_style_field_html( $term = null ) {
+	$style = $term ? get_term_meta( $term->term_id, 'nd_style', true ) : '';
+	$hint  = 'Показывается рядом с названием на плитке коллекции, например: Эклектика. Только для подкатегорий «Кухни».';
+	wp_nonce_field( 'nd_style_save', 'nd_style_nonce' );
+	if ( $term ) : ?>
+		<tr class="form-field">
+			<th scope="row"><label for="nd_style">Подпись стиля</label></th>
+			<td>
+				<input type="text" id="nd_style" name="nd_style" value="<?php echo esc_attr( $style ); ?>" />
+				<p class="description"><?php echo esc_html( $hint ); ?></p>
+			</td>
+		</tr>
+	<?php else : ?>
+		<div class="form-field">
+			<label for="nd_style">Подпись стиля</label>
+			<input type="text" id="nd_style" name="nd_style" value="" />
+			<p class="description"><?php echo esc_html( $hint ); ?></p>
+		</div>
+	<?php endif;
+}
+add_action( 'product_cat_add_form_fields', function () { mozaika_cat_style_field_html(); } );
+add_action( 'product_cat_edit_form_fields', function ( $term ) { mozaika_cat_style_field_html( $term ); } );
+
+function mozaika_cat_style_field_save( $term_id ) {
+	if ( ! isset( $_POST['nd_style_nonce'] ) || ! wp_verify_nonce( $_POST['nd_style_nonce'], 'nd_style_save' ) ) {
+		return;
+	}
+	update_term_meta( $term_id, 'nd_style', sanitize_text_field( wp_unslash( $_POST['nd_style'] ?? '' ) ) );
+}
+add_action( 'created_product_cat', 'mozaika_cat_style_field_save' );
+add_action( 'edited_product_cat', 'mozaika_cat_style_field_save' );
