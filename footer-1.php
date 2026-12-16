@@ -162,7 +162,7 @@ $nd_footer_index     = 0;
 				<?php if ( mytheme_get_job_time() ) : ?>
 				<p class="chasy m-0 d-flex align-items-start gap-2">
 					<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/ico-calendar.svg" alt="" class="flex-shrink-0" width="20" height="22" />
-					<span><?php echo esc_html(mytheme_get_job_time()); ?></span>
+					<span><?php echo mozaika_job_time_html(); ?></span>
 				</p>
 				<?php endif; ?>
 				<?php if ( mytheme_get_address_full() ) : ?>

@@ -318,3 +318,10 @@ add_action( 'after_setup_theme', function () {
 	register_nav_menu( 'nd-header', 'Шапка (новый дизайн)' );
 	register_nav_menu( 'nd-footer', 'Подвал (новый дизайн)' );
 }, 20 );
+
+
+function mozaika_job_time_html( $multiline = true ) {
+	$lines = preg_split( '/\s*(?:\R|<br\s*\/?>)\s*/i', trim( mytheme_get_job_time() ), -1, PREG_SPLIT_NO_EMPTY );
+$lines = array_map( 'esc_html', $lines );
+return implode( $multiline ? '<br>' : ' ', $lines );
+}

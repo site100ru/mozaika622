@@ -89,7 +89,7 @@ $nd_header_menu = function ( $nav_id ) use ( $menu ) {
 						<a class="nav-link">
 							<div class="d-flex align-items-center gap-2">
 								<img src="<?php echo $img; ?>/ico-clock-white.svg" alt="" class="mobile-ico" />
-								<span class="time-footer"><?php echo esc_html(mytheme_get_job_time()); ?></span>
+								<span class="time-footer"><?php echo mozaika_job_time_html( false ); ?></span>
 							</div>
 						</a>
 					</li>
@@ -181,7 +181,7 @@ $nd_header_menu = function ( $nav_id ) use ( $menu ) {
 						<?php if ( mytheme_get_job_time() ) : ?>
 						<div class="mobile-bar-time d-flex align-items-center gap-2">
 							<img src="<?php echo $img; ?>/ico-calendar.svg" class="mobile-menu-ico" alt="" />
-							<?php echo esc_html(mytheme_get_job_time()); ?>
+							<?php echo mozaika_job_time_html( false ); ?>
 						</div>
 						<?php endif; ?>
 					</li>

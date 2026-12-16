@@ -57,7 +57,7 @@
 			<div class="col-12 col-md-6 col-xl-3">
 				<div class="d-flex align-items-start gap-2">
 					<img src="<?php echo $img; ?>/ico-calendar.svg" alt="" class="flex-shrink-0" width="20" height="22" />
-					<span><?php echo wp_kses( mytheme_get_job_time(), array( 'br' => array() ) ); ?></span>
+					<span><?php echo mozaika_job_time_html(); ?></span>
 				</div>
 			</div>
 			<?php endif; ?>
