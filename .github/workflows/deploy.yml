@@ -19,12 +19,12 @@ jobs:
             cd ~/site100.ru/public_html/wp-content/themes/mozaika622
             
             # Клонируем репозиторий в папку (только для первой выгрузки!!!)
-            git clone https://github.com/site100ru/mozaika622.git .
+            # git clone https://github.com/site100ru/mozaika622.git .
             
             # Клонируем репозиторий в папку
-            # git pull
-            # git fetch origin
-            # git reset --hard origin/main
+            git pull
+            git fetch origin
+            git reset --hard origin/main
             
             # Если кто то изменил файлы на сервере минуя GitHub, перезаписываем версию на сервере из GitHub
             # git reset --hard HEAD
