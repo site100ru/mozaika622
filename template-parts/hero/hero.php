@@ -12,43 +12,14 @@
 	<?php get_template_part( 'template-parts/header-section/header-section', null, [ 'variant' => 'home' ] ); ?>
 	<!-- /Header -->
 
-	<div
-		id="homeCarousel"
-		class="carousel slide carousel-fade home-carousel"
-		data-bs-ride="carousel"
-		data-bs-interval="6000"
-	>
+	<div id="homeCarousel" class="carousel slide carousel-fade home-carousel" data-bs-ride="carousel" data-bs-interval="6000">
 		<div class="carousel-inner position-absolute top-0 end-0 bottom-0 start-0 z-0">
-			<div
-				class="carousel-item active"
-				data-title="Джина"
-				style="background-image: url(<?php echo get_stylesheet_directory_uri(); ?>/img/home/hero-dzhina.webp)"
-			></div>
-			<div
-				class="carousel-item"
-				data-title="Аккорд"
-				style="background-image: url(<?php echo get_stylesheet_directory_uri(); ?>/img/home/hero-akkord.webp)"
-			></div>
-			<div
-				class="carousel-item"
-				data-title="Афина"
-				style="background-image: url(<?php echo get_stylesheet_directory_uri(); ?>/img/home/hero-afina.webp)"
-			></div>
-			<div
-				class="carousel-item"
-				data-title="Ангора"
-				style="background-image: url(<?php echo get_stylesheet_directory_uri(); ?>/img/home/hero-angora.webp)"
-			></div>
-			<div
-				class="carousel-item"
-				data-title="Артис"
-				style="background-image: url(<?php echo get_stylesheet_directory_uri(); ?>/img/home/hero-artis.webp)"
-			></div>
-			<div
-				class="carousel-item"
-				data-title="Селма"
-				style="background-image: url(<?php echo get_stylesheet_directory_uri(); ?>/img/home/hero-selma.webp)"
-			></div>
+			<div class="carousel-item active" data-title="Джина" style="background-image: url(<?php echo get_stylesheet_directory_uri(); ?>/img/home/hero-dzhina.webp)"></div>
+			<div class="carousel-item" data-title="Аккорд" style="background-image: url(<?php echo get_stylesheet_directory_uri(); ?>/img/home/hero-akkord.webp)"></div>
+			<div class="carousel-item" data-title="Афина" style="background-image: url(<?php echo get_stylesheet_directory_uri(); ?>/img/home/hero-afina.webp)"></div>
+			<div class="carousel-item" data-title="Ангора" style="background-image: url(<?php echo get_stylesheet_directory_uri(); ?>/img/home/hero-angora.webp)"></div>
+			<div class="carousel-item" data-title="Артис" style="background-image: url(<?php echo get_stylesheet_directory_uri(); ?>/img/home/hero-artis.webp)"></div>
+			<div class="carousel-item" data-title="Селма" style="background-image: url(<?php echo get_stylesheet_directory_uri(); ?>/img/home/hero-selma.webp)"></div>
 		</div>
 
 		<div class="container position-relative z-1 px-3">
@@ -91,12 +62,10 @@
 				</button>
 			</div>
 
-			<nav
-				class="home-categories d-flex align-items-center gap-4 p-1 border border-white border-opacity-75 rounded-pill small fw-medium text-uppercase"
-			>
+			<nav class="home-categories d-flex align-items-center gap-4 p-1 border border-white border-opacity-75 rounded-pill small fw-medium text-uppercase">
 				<a href="<?php echo home_url('/product-category/кухни/'); ?>" class="d-flex align-items-center px-4 py-3 rounded-pill active">Кухни</a>
 				<a href="<?php echo home_url('/product-category/шкафы/'); ?>" class="d-flex align-items-center px-4 py-3 rounded-pill">Шкафы</a>
-				<a href="#" class="d-flex align-items-center px-4 py-3 rounded-pill">Гардеробные</a>
+				<a href="<?php echo home_url('/product-category/гардеробные/'); ?>" class="d-flex align-items-center px-4 py-3 rounded-pill">Гардеробные</a>
 				<a href="<?php echo home_url('/каталог/'); ?>" class="link-arrow d-flex align-items-center gap-3 px-4 py-3 rounded-pill">Весь каталог</a>
 			</nav>
 		</div>
