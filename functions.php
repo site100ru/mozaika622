@@ -326,30 +326,34 @@ $lines = array_map( 'esc_html', $lines );
 return implode( $multiline ? '<br>' : ' ', $lines );
 }
 
+function mozaika_catalog_per_page() {
+return (int) apply_filters( 'loop_shop_per_page', wc_get_default_products_per_row() * wc_get_default_product_rows_per_page() );
+}
+
 
 /**
- * Поле «Подпись стиля» у категорий товаров (Товары → Категории).
- * Выводится рядом с названием на плитке коллекции кухни (woocommerce/archive-kitchen-cat.php).
- */
+* Поле «Подпись стиля» у категорий товаров (Товары → Категории).
+* Выводится рядом с названием на плитке коллекции кухни (woocommerce/archive-kitchen-cat.php).
+*/
 function mozaika_cat_style_field_html( $term = null ) {
-	$style = $term ? get_term_meta( $term->term_id, 'nd_style', true ) : '';
-	$hint  = 'Показывается рядом с названием на плитке коллекции, например: Эклектика. Только для подкатегорий «Кухни».';
-	wp_nonce_field( 'nd_style_save', 'nd_style_nonce' );
-	if ( $term ) : ?>
-		<tr class="form-field">
-			<th scope="row"><label for="nd_style">Подпись стиля</label></th>
-			<td>
-				<input type="text" id="nd_style" name="nd_style" value="<?php echo esc_attr( $style ); ?>" />
-				<p class="description"><?php echo esc_html( $hint ); ?></p>
-			</td>
-		</tr>
-	<?php else : ?>
-		<div class="form-field">
-			<label for="nd_style">Подпись стиля</label>
-			<input type="text" id="nd_style" name="nd_style" value="" />
-			<p class="description"><?php echo esc_html( $hint ); ?></p>
-		</div>
-	<?php endif;
+$style = $term ? get_term_meta( $term->term_id, 'nd_style', true ) : '';
+$hint = 'Показывается рядом с названием на плитке коллекции, например: Эклектика. Только для подкатегорий «Кухни».';
+wp_nonce_field( 'nd_style_save', 'nd_style_nonce' );
+if ( $term ) : ?>
+<tr class="form-field">
+	<th scope="row"><label for="nd_style">Подпись стиля</label></th>
+	<td>
+		<input type="text" id="nd_style" name="nd_style" value="<?php echo esc_attr( $style ); ?>" />
+		<p class="description"><?php echo esc_html( $hint ); ?></p>
+	</td>
+</tr>
+<?php else : ?>
+<div class="form-field">
+	<label for="nd_style">Подпись стиля</label>
+	<input type="text" id="nd_style" name="nd_style" value="" />
+	<p class="description"><?php echo esc_html( $hint ); ?></p>
+</div>
+<?php endif;
 }
 add_action( 'product_cat_add_form_fields', function () { mozaika_cat_style_field_html(); } );
 add_action( 'product_cat_edit_form_fields', function ( $term ) { mozaika_cat_style_field_html( $term ); } );

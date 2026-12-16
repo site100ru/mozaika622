@@ -59,7 +59,7 @@
 
 
 <!-- ARCHIVE PRODUCT SECTION -->
-<section class="archive-product-section pt-5">
+<section id="catalog" class="archive-product-section pt-5">
 	<div class="container">
 		<div class="row">
 			<div class="col text-center">
@@ -86,10 +86,12 @@
 			<div class="tab-pane fade<?php echo $index == $active_tab ? ' show active' : ''; ?>" id="closetTab-<?php echo $index; ?>" role="tabpanel" aria-labelledby="closetTab-<?php echo $index; ?>-tab" tabindex="0">
 				<div class="row g-4">
 					<?php
+						$tab_paged = $index == $active_tab ? max( 1, (int) get_query_var( 'paged' ) ) : 1;
 						$args = array(
 							'post_type'      => 'product',
 							'post_status'    => 'publish',
-							'posts_per_page' => -1,
+							'posts_per_page' => mozaika_catalog_per_page(),
+							'paged'          => $tab_paged,
 							'tax_query'      => array(
 								array(
 									'taxonomy' => 'product_cat',
@@ -110,6 +112,14 @@
 						wp_reset_postdata();
 					?>
 				</div>
+				<?php
+					wc_get_template( 'loop/pagination.php', array(
+						'total'   => $query->max_num_pages,
+						'current' => $tab_paged,
+						'base'    => trailingslashit( get_term_link( $tab ) ) . 'page/%#%/#catalog',
+						'format'  => '',
+					) );
+				?>
 			</div>
 			<?php endforeach; ?>
 		</div>
