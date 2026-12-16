@@ -49,8 +49,8 @@
 		$single_product_type = 'sale';
 	}
 
-	// Фон первого экрана
-	if ( $single_product_type == 'sale' && has_post_thumbnail( get_queried_object_id() ) ) {
+	// Фон первого экрана: «Изображение товара», без него — общий фон по типу товара
+	if ( has_post_thumbnail( get_queried_object_id() ) ) {
 		$home_bg_class = '';
 		$home_bg_image = get_the_post_thumbnail_url( get_queried_object_id(), 'full' );
 	} elseif ( $single_product_type == 'closet' ) {
