@@ -4,4 +4,4 @@ Template Name: Главная (новый дизайн)
 Template Post Type: page
 */
 
-include 'index.php';
+include __DIR__ . '/index.php';
