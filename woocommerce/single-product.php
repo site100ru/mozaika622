@@ -27,8 +27,8 @@
 	/*
 	 * Вид страницы товара ($single_product_type), используется также в content-single-product.php:
 	 *   'sale'    — товар со страницы распродажи (атрибут «Распродажа» или цена распродажи)
-	 *   'closet'  — шкаф (категория «Шкафы» и её подкатегории)
-	 *   'product' — кухня и остальные товары
+	 *   'closet'  — любой товар не из «Кухонь» (шкафы, гардеробные, спальни…)
+	 *   'product' — кухня
 	 */
 	global $single_product_type;
 	$single_product_type = 'product';
@@ -40,7 +40,7 @@
 		while ( $parent_cat && $parent_cat->parent != 0 ) {
 			$parent_cat = get_term( $parent_cat->parent, 'product_cat' );
 		}
-		if ( $parent_cat && $parent_cat->name == 'Шкафы' ) {
+		if ( $parent_cat && $parent_cat->name != 'Кухни' ) {
 			$single_product_type = 'closet';
 		}
 	}

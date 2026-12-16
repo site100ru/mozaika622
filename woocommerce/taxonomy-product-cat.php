@@ -19,36 +19,29 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+
 $product_cat = get_queried_object();
 
-// Проверяем по названию категории
-if ($product_cat->name == 'Кухни') {
-    // Если у категории «Кухни» есть подкатегории (коллекции) — показываем каталог моделей
+// Корневая категория
+$root_cat = $product_cat;
+while ($root_cat && $root_cat->parent != 0) {
+    $root_cat = get_term($root_cat->parent, 'product_cat');
+}
+
+if ($root_cat && $root_cat->name == 'Кухни') {
+    // У «Кухонь» есть коллекции — на корневой странице показываем каталог моделей
     $product_cat_children = get_terms(array(
         'taxonomy'   => 'product_cat',
         'parent'     => $product_cat->term_id,
         'hide_empty' => true,
     ));
-    if (!is_wp_error($product_cat_children) && $product_cat_children) {
+    if ($product_cat->parent == 0 && !is_wp_error($product_cat_children) && $product_cat_children) {
         include get_stylesheet_directory() . '/woocommerce/archive-kitchen-cat.php';
     } else {
         include get_stylesheet_directory() . '/woocommerce/archive-kitchen.php';
     }
-} elseif ($product_cat->name == 'Шкафы') {
-    include get_stylesheet_directory() . '/woocommerce/archive-closets.php';
 } else {
-    // Для подкатегорий проверяем родителя
-    if ($product_cat->parent != 0) {
-        $parent = get_term($product_cat->parent, 'product_cat');
-        if ($parent->name == 'Кухни') {
-            include get_stylesheet_directory() . '/woocommerce/archive-kitchen.php';
-        } elseif ($parent->name == 'Шкафы') {
-            include get_stylesheet_directory() . '/woocommerce/archive-closets.php';
-        } else {
-            wc_get_template('archive-product.php');
-        }
-    } else {
-        wc_get_template('archive-product.php');
-    }
+    // Все остальные категории (шкафы, гардеробные, спальни…) — как «Шкафы»
+    include get_stylesheet_directory() . '/woocommerce/archive-closets.php';
 }
 ?>

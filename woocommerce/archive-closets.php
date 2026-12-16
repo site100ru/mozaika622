@@ -21,6 +21,9 @@
 		$parent_cat = get_term( $parent_cat->parent, 'product_cat' );
 	}
 
+	// Шаблон общий для всех категорий, кроме «Кухонь»: текст «Каталог шкафов» — только у «Шкафов», у остальных — название категории
+	$is_closets = ( 'Шкафы' === $parent_cat->name );
+
 	$tabs = get_terms( array(
 		'taxonomy'   => 'product_cat',
 		'parent'     => $parent_cat->term_id,
@@ -50,7 +53,7 @@
 	<div class="container">
 		<div class="row align-items-center home-section-height min-home-section-height">
 			<div class="col text-center">
-				<h1 class="home-title">Каталог шкафов</h1>
+				<h1 class="home-title"><?php echo $is_closets ? 'Каталог шкафов' : esc_html( $parent_cat->name ); ?></h1>
 			</div>
 		</div>
 	</div>
@@ -63,7 +66,7 @@
 	<div class="container">
 		<div class="row">
 			<div class="col text-center">
-				<h2>Каталог шкафов для заказа по вашим размерам</h2>
+				<h2><?php echo $is_closets ? 'Каталог шкафов для заказа по вашим размерам' : esc_html( $parent_cat->name ) . ' на заказ по вашим размерам'; ?></h2>
 			</div>
 		</div>
 
