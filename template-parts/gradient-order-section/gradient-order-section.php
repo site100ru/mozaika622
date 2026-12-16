@@ -41,31 +41,28 @@
 						>Рассчитать стоимость</a
 					>
 
+					<?php
+					$cta_messengers = array_filter( array(
+						array( mytheme_get_telegram(), 'tg.png',  'Telegram' ),
+						array( mytheme_get_max(),      'max.png', 'Max' ),
+						array( mytheme_get_whatsapp(), 'wa.png',  'Whatsapp' ),
+					), function ( $m ) { return ! empty( $m[0] ); } );
+					?>
+					<?php if ( $cta_messengers ) : ?>
 					<div
 						class="cta-messengers d-flex justify-content-between align-self-stretch align-self-lg-center gap-1 px-lg-3 py-lg-2 rounded-pill"
 					>
+						<?php foreach ( $cta_messengers as $m ) : ?>
 						<a
-							href="<?php echo esc_url(mytheme_get_telegram()); ?>"
+							href="<?php echo esc_url( $m[0] ); ?>"
 							target="_blank"
 							class="d-flex align-items-center gap-2 px-lg-3 py-lg-2 rounded-pill fw-medium text-body"
 						>
-							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/tg.png" width="30" height="30" alt="" />Telegram
+							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/<?php echo $m[1]; ?>" width="30" height="30" alt="" /><?php echo esc_html( $m[2] ); ?>
 						</a>
-						<a
-							href="<?php echo esc_url(mytheme_get_max()); ?>"
-							target="_blank"
-							class="d-flex align-items-center gap-2 px-lg-3 py-lg-2 rounded-pill fw-medium text-body"
-						>
-							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/max.png" width="30" height="30" alt="" />Max
-						</a>
-						<a
-							href="<?php echo esc_url(mytheme_get_whatsapp()); ?>"
-							target="_blank"
-							class="d-flex align-items-center gap-2 px-lg-3 py-lg-2 rounded-pill fw-medium text-body"
-						>
-							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/wa.png" width="30" height="30" alt="" />Whatsapp
-						</a>
+						<?php endforeach; ?>
 					</div>
+					<?php endif; ?>
 				</div>
 			</div>
 		</div>

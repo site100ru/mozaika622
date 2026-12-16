@@ -99,23 +99,25 @@ $nd_footer_index     = 0;
 					Салон кухонь и корпусной мебели на заказ в Рязани. Индивидуальный подход, собственное
 					производство, гарантия 2 года
 				</p>
+				<?php
+				$nd_socials = array(
+					array( mytheme_get_whatsapp(),  'wa.png',    'WhatsApp' ),
+					array( mytheme_get_max(),       'max.png',   'Max' ),
+					array( mytheme_get_telegram(),  'tg.png',    'Telegram' ),
+					array( mytheme_get_instagram(), 'insta.png', 'Instagram' ),
+					array( mytheme_get_vk(),        'vk.png',    'ВКонтакте' ),
+				);
+				$nd_socials = array_filter( $nd_socials, function ( $s ) { return ! empty( $s[0] ); } );
+				?>
+				<?php if ( $nd_socials ) : ?>
 				<div class="d-flex justify-content-center justify-content-lg-start align-items-center footer-socials">
-					<a href="<?php echo esc_url(mytheme_get_whatsapp()); ?>" target="_blank" class="social-links">
-						<img class="d-block" src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/wa.png" alt="WhatsApp" width="30" height="30" loading="lazy" />
+					<?php foreach ( $nd_socials as $s ) : ?>
+					<a href="<?php echo esc_url( $s[0] ); ?>" target="_blank" class="social-links">
+						<img class="d-block" src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/<?php echo $s[1]; ?>" alt="<?php echo esc_attr( $s[2] ); ?>" width="30" height="30" loading="lazy" />
 					</a>
-					<a href="<?php echo esc_url(mytheme_get_max()); ?>" target="_blank" class="social-links">
-						<img class="d-block" src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/max.png" alt="Max" width="30" height="30" loading="lazy" />
-					</a>
-					<a href="<?php echo esc_url(mytheme_get_telegram()); ?>" target="_blank" class="social-links">
-						<img class="d-block" src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/tg.png" alt="Telegram" width="30" height="30" loading="lazy" />
-					</a>
-					<a href="<?php echo esc_url(mytheme_get_instagram()); ?>" target="_blank" class="social-links">
-						<img class="d-block" src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/insta.png" alt="Instagram" width="30" height="30" loading="lazy" />
-					</a>
-					<a href="<?php echo esc_url(mytheme_get_vk()); ?>" target="_blank" class="social-links">
-						<img class="d-block" src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/vk.png" alt="ВКонтакте" width="30" height="30" loading="lazy" />
-					</a>
+					<?php endforeach; ?>
 				</div>
+				<?php endif; ?>
 			</div>
 
 			<!-- Меню подвала -->
@@ -141,22 +143,29 @@ $nd_footer_index     = 0;
 			<!-- Контакты -->
 			<div class="col-12 col-lg-auto text-start d-flex flex-column gap-2 footer-end">
 				<p class="footer-menu-title">Контакты</p>
+				<?php if ( mytheme_get_phone() ) : ?>
 				<p class="tel-header">
 					<a href="tel:<?php echo esc_attr(mytheme_get_phone_link()); ?>" class="d-flex align-items-center gap-2">
 						<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/ico-phone.svg" alt="" class="flex-shrink-0" width="20" height="22" />
 						<?php echo esc_html(mytheme_get_phone()); ?>
 					</a>
 				</p>
+				<?php endif; ?>
+				<?php if ( mytheme_get_email() ) : ?>
 				<p class="chasy m-0">
 					<a href="<?php echo esc_attr(mytheme_get_email_link()); ?>" class="d-flex align-items-center gap-2">
 						<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/ico-mail.svg" alt="" class="flex-shrink-0" width="20" height="22" />
 						<?php echo esc_html(mytheme_get_email()); ?>
 					</a>
 				</p>
+				<?php endif; ?>
+				<?php if ( mytheme_get_job_time() ) : ?>
 				<p class="chasy m-0 d-flex align-items-start gap-2">
 					<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/ico-calendar.svg" alt="" class="flex-shrink-0" width="20" height="22" />
 					<span><?php echo esc_html(mytheme_get_job_time()); ?></span>
 				</p>
+				<?php endif; ?>
+				<?php if ( mytheme_get_address_full() ) : ?>
 				<p class="chasy m-0 d-flex align-items-center gap-2">
 					<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/ico-pin.svg" alt="" class="flex-shrink-0" width="20" height="22" />
 					<?php echo esc_html(mytheme_get_address_full()); ?>
@@ -164,6 +173,7 @@ $nd_footer_index     = 0;
 				<p class="chasy m-0 text-center text-lg-end">
 					<a href="https://yandex.ru/maps/?text=<?php echo rawurlencode(mytheme_get_address_full()); ?>" target="_blank" class="footer-map-link">показать на карте</a>
 				</p>
+				<?php endif; ?>
 			</div>
 		</div>
 
@@ -393,12 +403,15 @@ $nd_footer_index     = 0;
 			<div class="callback-form-button-ico"></div>
 		</a>
 	</div>
+	<?php if ( mytheme_get_phone() ) : ?>
 	<div id="phoneBtn" class="callback-phone-button" data-bs-toggle="tooltip" data-bs-placement="left"
 		data-bs-custom-class="custom-tooltip" data-bs-title="Позвонить">
 		<a href="tel:<?php echo esc_attr(mytheme_get_phone_link()); ?>">
 			<div class="callback-phone-button-ico"></div>
 		</a>
 	</div>
+	<?php endif; ?>
+	<?php if ( mytheme_get_whatsapp() ) : ?>
 	<div id="whatsappBtn" class="callback-whatsapp-button" data-bs-toggle="tooltip" data-bs-placement="left"
 		data-bs-custom-class="custom-tooltip" data-bs-title="Whatsapp">
 		<!-- Не открывает ссылку с ПК если не установлено приложение WhatsApp
@@ -411,18 +424,23 @@ $nd_footer_index     = 0;
 		<!--a href="https://api.whatsapp.com/send/?phone=79361385058&text=Привет"><div class="callback-whatsapp-button-ico"></div></a-->
 		<!--a href="https://wa.clck.bar/79361385058?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!"><div class="callback-whatsapp-button-ico"></div></a-->
 	</div>
+	<?php endif; ?>
+	<?php if ( mytheme_get_telegram() ) : ?>
 	<div id="telegramBtn" class="callback-telegram-button" data-bs-toggle="tooltip" data-bs-placement="left"
 		data-bs-custom-class="custom-tooltip" data-bs-title="Telegram">
 		<a href="<?php echo esc_url(mytheme_get_telegram()); ?>" target="_blank">
 			<div class="callback-telegram-button-ico"></div>
 		</a>
 	</div>
+	<?php endif; ?>
 
+	<?php if ( mytheme_get_max() ) : ?>
     <div id="maxBtn" class="callback-max-button" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-custom-class="custom-tooltip" data-bs-title="Max">
         <a href="<?php echo esc_url(mytheme_get_max()); ?>" target="_blank">
             <div class="callback-max-button-ico"></div>
         </a>
     </div>
+	<?php endif; ?>
 </div>
 <!-- /Callback button HTML -->
 
@@ -453,17 +471,15 @@ $nd_footer_index     = 0;
             document.getElementById('formBtn').style.top = "-60px";
             document.getElementById('formBtn').style.opacity = "1";
             
-            document.getElementById('phoneBtn').style.top = "-120px";
-            document.getElementById('phoneBtn').style.opacity = "1";
-            
-            document.getElementById('whatsappBtn').style.top = "-180px";
-            document.getElementById('whatsappBtn').style.opacity = "1";
-            
-            document.getElementById('telegramBtn').style.top = "-240px";
-            document.getElementById('telegramBtn').style.opacity = "1";
-
-            document.getElementById('maxBtn').style.top = "-300px";
-            document.getElementById('maxBtn').style.opacity = "1";
+            // Кнопки выводятся только для заполненных контактов — раскладываем по порядку
+            var shift = -120;
+            ['phoneBtn', 'whatsappBtn', 'telegramBtn', 'maxBtn'].forEach(function (id) {
+                var btn = document.getElementById(id);
+                if (!btn) return;
+                btn.style.top = shift + "px";
+                btn.style.opacity = "1";
+                shift -= 60;
+            });
         } else {
             document.getElementById('callbackBtn').style.animation = "waves linear 2s infinite";
             document.getElementById('btnIco').style.animation = "change linear 16s infinite";
@@ -482,17 +498,12 @@ $nd_footer_index     = 0;
             document.getElementById('formBtn').style.top = "0px";
             document.getElementById('formBtn').style.opacity = "0";
             
-            document.getElementById('phoneBtn').style.top = "0px";
-            document.getElementById('phoneBtn').style.opacity = "0";
-            
-            document.getElementById('whatsappBtn').style.top = "0px";
-            document.getElementById('whatsappBtn').style.opacity = "0";
-            
-            document.getElementById('telegramBtn').style.top = "0px";
-            document.getElementById('telegramBtn').style.opacity = "0";
-            
-            document.getElementById('maxBtn').style.top = "0px";
-            document.getElementById('maxBtn').style.opacity = "0";
+            ['phoneBtn', 'whatsappBtn', 'telegramBtn', 'maxBtn'].forEach(function (id) {
+                var btn = document.getElementById(id);
+                if (!btn) return;
+                btn.style.top = "0px";
+                btn.style.opacity = "0";
+            });
         }
     }
 </script>

@@ -74,6 +74,7 @@ $nd_header_menu = function ( $nav_id ) use ( $menu ) {
 		<div class="container-fluid nd-px">
 			<div class="collapse navbar-collapse">
 				<ul class="navbar-nav align-items-center header-top-bar-nav w-100 py-2">
+					<?php if ( mytheme_get_address_full() ) : ?>
 					<li class="nav-item">
 						<a class="nav-link">
 							<div class="d-flex align-items-center gap-2">
@@ -82,6 +83,8 @@ $nd_header_menu = function ( $nav_id ) use ( $menu ) {
 							</div>
 						</a>
 					</li>
+					<?php endif; ?>
+					<?php if ( mytheme_get_job_time() ) : ?>
 					<li class="nav-item">
 						<a class="nav-link">
 							<div class="d-flex align-items-center gap-2">
@@ -90,6 +93,7 @@ $nd_header_menu = function ( $nav_id ) use ( $menu ) {
 							</div>
 						</a>
 					</li>
+					<?php endif; ?>
 					<li class="nav-item ms-auto">
 						<a href="#" class="nav-link top-bar-callback" data-bs-toggle="modal" data-bs-target="#callbackModal">
 							<span>Обратный звонок</span>
@@ -117,15 +121,23 @@ $nd_header_menu = function ( $nav_id ) use ( $menu ) {
 					<?php $nd_header_menu( 'header-dark-nav' ); ?>
 				</ul>
 				<div class="header-contacts d-none d-xl-flex align-items-center gap-3 flex-shrink-0">
+					<?php if ( mytheme_get_phone('additional') ) : ?>
 					<a class="top-menu-tel top-menu-tel-city" href="tel:<?php echo esc_attr(mytheme_get_phone_link('additional')); ?>"><?php echo esc_html(mytheme_get_phone('additional')); ?></a>
+					<?php endif; ?>
+					<?php if ( mytheme_get_phone() ) : ?>
 					<a class="top-menu-tel" href="tel:<?php echo esc_attr(mytheme_get_phone_link()); ?>"><?php echo esc_html(mytheme_get_phone()); ?></a>
+					<?php endif; ?>
 					<div class="d-flex align-items-center top-bar-socials gap-2 flex-shrink-0">
+						<?php if ( mytheme_get_max() ) : ?>
 						<a class="ico-button flex-shrink-0" href="<?php echo esc_url(mytheme_get_max()); ?>" target="_blank">
 							<img src="<?php echo $img; ?>/max.png" class="d-block flex-shrink-0" width="40" height="40" alt="Max" />
 						</a>
+						<?php endif; ?>
+						<?php if ( mytheme_get_telegram() ) : ?>
 						<a class="ico-button flex-shrink-0" href="<?php echo esc_url(mytheme_get_telegram()); ?>" target="_blank">
 							<img src="<?php echo $img; ?>/tg.png" class="d-block flex-shrink-0" width="40" height="40" alt="Telegram" />
 						</a>
+						<?php endif; ?>
 					</div>
 				</div>
 			</div>
@@ -154,29 +166,45 @@ $nd_header_menu = function ( $nav_id ) use ( $menu ) {
 
 					<!-- Mobile menu -->
 					<li class="nav-item <?php echo $variant === 'home' ? '' : 'd-flex flex-column gap-2 '; ?>d-xl-none">
+						<?php if ( mytheme_get_address_full() ) : ?>
 						<div class="mobile-bar-time d-flex align-items-center gap-2">
 							<img src="<?php echo $img; ?>/ico-pin.svg" class="mobile-menu-ico" alt="" />
 							<?php echo esc_html(mytheme_get_address_full()); ?>
 						</div>
+						<?php endif; ?>
+						<?php if ( mytheme_get_phone('additional') ) : ?>
 						<a class="nav-link top-menu-tel" href="tel:<?php echo esc_attr(mytheme_get_phone_link('additional')); ?>"><?php echo esc_html(mytheme_get_phone('additional')); ?></a>
+						<?php endif; ?>
+						<?php if ( mytheme_get_phone() ) : ?>
 						<a class="nav-link top-menu-tel" href="tel:<?php echo esc_attr(mytheme_get_phone_link()); ?>"><?php echo esc_html(mytheme_get_phone()); ?></a>
+						<?php endif; ?>
+						<?php if ( mytheme_get_job_time() ) : ?>
 						<div class="mobile-bar-time d-flex align-items-center gap-2">
 							<img src="<?php echo $img; ?>/ico-calendar.svg" class="mobile-menu-ico" alt="" />
 							<?php echo esc_html(mytheme_get_job_time()); ?>
 						</div>
+						<?php endif; ?>
 					</li>
 
+					<?php if ( mytheme_get_whatsapp() || mytheme_get_telegram() || mytheme_get_max() ) : ?>
 					<li class="nav-item d-flex d-xl-none gap-3">
+						<?php if ( mytheme_get_whatsapp() ) : ?>
 						<a class="ico-button" href="<?php echo esc_url(mytheme_get_whatsapp()); ?>" target="_blank">
 							<img src="<?php echo $img; ?>/wa.png" class="d-block" width="40" height="40" alt="WhatsApp" />
 						</a>
+						<?php endif; ?>
+						<?php if ( mytheme_get_telegram() ) : ?>
 						<a class="ico-button" href="<?php echo esc_url(mytheme_get_telegram()); ?>" target="_blank">
 							<img src="<?php echo $img; ?>/tg.png" class="d-block" width="40" height="40" alt="Telegram" />
 						</a>
+						<?php endif; ?>
+						<?php if ( mytheme_get_max() ) : ?>
 						<a class="ico-button" href="<?php echo esc_url(mytheme_get_max()); ?>" target="_blank">
 							<img src="<?php echo $img; ?>/max.png" class="d-block" width="40" height="40" alt="Max" />
 						</a>
+						<?php endif; ?>
 					</li>
+					<?php endif; ?>
 
 					<li class="nav-item d-xl-none">
 						<a class="btn btn-lg btn-corporate-color-1 w-100" href="#" data-bs-toggle="modal" data-bs-target="#callbackModal">Вызвать замерщика</a>
@@ -184,15 +212,23 @@ $nd_header_menu = function ( $nav_id ) use ( $menu ) {
 					<!-- End mobile menu -->
 				</ul>
 				<div class="header-contacts d-none d-xl-flex align-items-center gap-3 flex-shrink-0">
+					<?php if ( mytheme_get_phone('additional') ) : ?>
 					<a class="top-menu-tel top-menu-tel-city" href="tel:<?php echo esc_attr(mytheme_get_phone_link('additional')); ?>"><?php echo esc_html(mytheme_get_phone('additional')); ?></a>
+					<?php endif; ?>
+					<?php if ( mytheme_get_phone() ) : ?>
 					<a class="top-menu-tel" href="tel:<?php echo esc_attr(mytheme_get_phone_link()); ?>"><?php echo esc_html(mytheme_get_phone()); ?></a>
+					<?php endif; ?>
 					<div class="d-flex align-items-center top-bar-socials gap-2 flex-shrink-0">
+						<?php if ( mytheme_get_max() ) : ?>
 						<a class="ico-button flex-shrink-0" href="<?php echo esc_url(mytheme_get_max()); ?>" target="_blank">
 							<img src="<?php echo $img; ?>/max.png" class="d-block flex-shrink-0" width="40" height="40" alt="Max" />
 						</a>
+						<?php endif; ?>
+						<?php if ( mytheme_get_telegram() ) : ?>
 						<a class="ico-button flex-shrink-0" href="<?php echo esc_url(mytheme_get_telegram()); ?>" target="_blank">
 							<img src="<?php echo $img; ?>/tg.png" class="d-block flex-shrink-0" width="40" height="40" alt="Telegram" />
 						</a>
+						<?php endif; ?>
 					</div>
 				</div>
 			</div>

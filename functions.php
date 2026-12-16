@@ -318,38 +318,3 @@ add_action( 'after_setup_theme', function () {
 	register_nav_menu( 'nd-header', 'Шапка (новый дизайн)' );
 	register_nav_menu( 'nd-footer', 'Подвал (новый дизайн)' );
 }, 20 );
-
-
-/**
- * Контакты, соцсети и мессенджеры: заполняются в админке «Внешний вид → Настроить → Контакты»
- * (поля родительской темы). Пока поле пустое — подставляется значение по умолчанию.
- */
-function mozaika62_contacts_defaults() {
-	return array(
-		'mytheme_main_phone_country_code' => '8',
-		'mytheme_main_phone_region_code'  => '951',
-		'mytheme_main_phone_number'       => '101-46-10',
-		'additional_phone_country_code'   => '8',
-		'additional_phone_region_code'    => '4912',
-		'additional_phone_number'         => '77-70-98',
-		'mytheme_email'        => 'mozaika62@bk.ru',
-		'mytheme_address'      => 'ул. Чапаева, 56',
-		'mytheme_address_full' => 'г. Рязань, ул. Чапаева, 56',
-		'mytheme_job_time'     => 'Пн-Сб: с 10:00-19:00, Вс: с 10:00-17:00',
-		'mytheme_telegram'  => 'https://t.me/+79511014610',
-		'mytheme_whatsapp'  => 'https://wa.me/79511014610',
-		'mytheme_max'       => 'https://max.ru/u/f9LHodD0cOJ43FcHRXMZDl7Pj6Znjki8fXkN8cmXFNxOU9f0FntW8dTdUis',
-		'mytheme_instagram' => 'https://www.instagram.com/mozaika.kitchen62',
-		'mytheme_vk'        => 'https://vk.com/mozaika.kitchen62',
-	);
-}
-
-foreach ( array_keys( mozaika62_contacts_defaults() ) as $mozaika62_contacts_mod ) {
-	add_filter( 'theme_mod_' . $mozaika62_contacts_mod, function ( $value ) use ( $mozaika62_contacts_mod ) {
-		if ( ! empty( $value ) || is_customize_preview() ) {
-			return $value;
-		}
-		$defaults = mozaika62_contacts_defaults();
-		return $defaults[ $mozaika62_contacts_mod ];
-	} );
-}

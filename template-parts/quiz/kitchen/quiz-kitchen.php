@@ -2579,19 +2579,24 @@
 									<div
 										class="d-flex flex-column align-items-center align-items-xl-start"
 									>
+										<?php if ( mytheme_get_phone() ) : ?>
 										<a href="tel:<?php echo esc_attr(mytheme_get_phone_link()); ?>" class="d-flex aling-items-center tel">
 											<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/mobile-phone-ico.svg" />
 											<span><?php echo esc_html(mytheme_get_phone()); ?></span>
 										</a>
+										<?php endif; ?>
 
 										<div class="social">
+											<?php if ( mytheme_get_telegram() ) : ?>
 											<a href="<?php echo esc_url(mytheme_get_telegram()); ?>" target="_blank">
 												<img
 													src="<?php echo get_stylesheet_directory_uri(); ?>/img/ico/telegram-ico.svg"
 													class="ico-button ps-0 pe-2"
 												/>
 											</a>
+											<?php endif; ?>
 
+											<?php if ( mytheme_get_whatsapp() ) : ?>
 											<a
 												href="<?php echo esc_url(mytheme_get_whatsapp()); ?>"
 												target="_blank"
@@ -2601,13 +2606,16 @@
 													class="ico-button pe-2"
 												/>
 											</a>
+											<?php endif; ?>
 
+											<?php if ( mytheme_get_max() ) : ?>
 											<a
 												href="<?php echo esc_url(mytheme_get_max()); ?>"
 												target="_blank"
 											>
 												<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/ico/max.svg" class="ico-button" />
 											</a>
+											<?php endif; ?>
 										</div>
 									</div>
 								</div>
