@@ -16,9 +16,10 @@ jobs:
           key: ${{ secrets.REGRU_KEY }}
           script: |
             # Первая выгрузка (один раз вручную на сервере):
-            #cd /var/www/u1538455/data/www/site100.ru/mozaika622/wp-content/themes/mozaika622
+            #cd /var/www/u1538455/data/www/site100.ru/public_html/wp-content/themes/mozaika622
             #git clone git@github.com:site100ru/mozaika622.git .
 
-            cd /var/www/u1538455/data/www/site100.ru/mozaika622/wp-content/themes/mozaika622 || exit 1
+            cd /var/www/u1538455/data/www/site100.ru/site100.ru/public_html/wp-content/themes/mozaika622
+            
             git fetch origin
             git reset --hard origin/main
