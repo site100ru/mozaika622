@@ -1830,6 +1830,14 @@ footer {
 	color: var(--nd-dark);
 }
 
+.portfolio-modal-text p + p {
+	margin-top: 12px;
+}
+
+.portfolio-modal-text strong {
+	color: var(--nd-dark);
+}
+
 .portfolio-modal-list {
 	display: flex;
 	flex-direction: column;
@@ -1845,7 +1853,7 @@ footer {
 	color: var(--nd-dark);
 }
 
-.portfolio-modal-price b {
+.portfolio-modal-price :is(b, strong) {
 	font-size: 26px;
 	font-weight: 600;
 }

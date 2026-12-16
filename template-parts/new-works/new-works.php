@@ -129,7 +129,6 @@ $gallery_posts = array();
 			$gallery_images[] = $src;
 		}
 	}
-	$gallery_text = trim(wp_strip_all_tags(get_post_field('post_content', $gallery_id)));
 	?>
 	<div class="modal fade portfolio-modal" id="portfolioModal<?php echo $gallery_id; ?>" tabindex="-1" aria-label="<?php echo esc_attr($gallery_title); ?>" aria-hidden="true">
 		<div class="modal-dialog modal-dialog-centered portfolio-modal-dialog">
@@ -152,9 +151,7 @@ $gallery_posts = array();
 					<div class="col-lg-5">
 						<div class="portfolio-modal-info">
 							<h3 class="portfolio-modal-title"><?php echo esc_html($gallery_title); ?></h3>
-							<?php if ($gallery_text): ?>
-								<p class="portfolio-modal-text"><?php echo esc_html($gallery_text); ?></p>
-							<?php endif; ?>
+							<?php echo mozaika_portfolio_modal_text($gallery_id); ?>
 							<button type="button" class="btn btn-lg btn-corporate-color-1 portfolio-modal-btn" data-bs-toggle="modal" data-bs-target="#callbackModal">
 								Хочу такую же модель
 							</button>

@@ -366,3 +366,14 @@ function mozaika_cat_style_field_save( $term_id ) {
 }
 add_action( 'created_product_cat', 'mozaika_cat_style_field_save' );
 add_action( 'edited_product_cat', 'mozaika_cat_style_field_save' );
+
+function mozaika_portfolio_modal_text( $post_id ) {
+	$content = get_post_field( 'post_content', $post_id );
+	if ( '' === trim( wp_strip_all_tags( $content ) ) ) {
+		return '';
+	}
+	$html = wpautop( do_blocks( $content ) );
+	$html = str_replace( '<ul>', '<ul class="portfolio-modal-list">', $html );
+	$html = preg_replace( '/<p>(\s*(?:<[^>]+>\s*)*Стоимость)/u', '<p class="portfolio-modal-price">$1', $html );
+	return '<div class="portfolio-modal-text">' . wp_kses_post( $html ) . '</div>';
+}

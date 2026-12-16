@@ -133,9 +133,7 @@
 						<div class="col-lg-5">
 							<div class="portfolio-modal-info">
 								<h3 class="portfolio-modal-title"><?php the_title(); ?></h3>
-								<p>
-									<?php echo get_the_excerpt(); ?>
-								</p>
+								<?php echo mozaika_portfolio_modal_text( get_the_ID() ); ?>
 								<button type="button" class="btn btn-lg btn-corporate-color-1 portfolio-modal-btn" data-bs-toggle="modal" data-bs-target="#callbackModal">
 									Хочу такую же модель
 								</button>
