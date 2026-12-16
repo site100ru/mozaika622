@@ -16,16 +16,16 @@ jobs:
           key: ${{ secrets.MOZAIKA_KEY }}
           script: |
             #Переключаемся в нужную папку
-            cd ~/site100.ru/public_html/wp-content/themes/mozaika622 || exit 1
+            cd ~/site100.ru/public_html/wp-content/themes/mozaika622
 
-            # Папка уже с файлами, клонировать нельзя — делаем её репозиторием (сработает только в первый раз)
-            [ -d .git ] || git init
-            git remote add origin https://github.com/site100ru/mozaika622.git 2>/dev/null
+            # Клонируем репозиторий в папку (только для первой выгрузки!!!)
+            #git clone https://github.com/site100ru/mozaika622.git .
 
-            # Забираем и выставляем версию из GitHub
-            git fetch origin main || exit 1
+            # Клонируем репозиторий в папку
+            # git pull
+            git fetch origin
             git reset --hard origin/main
-            
+
             # Если кто то изменил файлы на сервере минуя GitHub, перезаписываем версию на сервере из GitHub
             # git reset --hard HEAD
             # git pull origin main
