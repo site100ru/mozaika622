@@ -3,7 +3,6 @@
  * Template Name: Главная
  * Template Post Type: page
  */
-test
 include 'header.php';
 ?>
 
@@ -21,19 +20,8 @@ include 'header.php';
 		</div>
 		<div class="row g-4">
 			<div class="col-lg-6">
-				<div
-					class="ideas-video position-relative d-flex flex-column align-items-start gap-1 h-100 p-3 overflow-hidden bg-secondary-subtle"
-				>
-					<video
-						class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
-						src="<?php echo get_stylesheet_directory_uri(); ?>/video/kitchen-aurora.mp4"
-						poster="<?php echo get_stylesheet_directory_uri(); ?>/img/home/kitchen-aurora-poster.webp"
-						autoplay
-						muted
-						loop
-						playsinline
-						preload="metadata"
-					></video>
+				<div class="ideas-video position-relative d-flex flex-column align-items-start gap-1 h-100 p-3 overflow-hidden bg-secondary-subtle">
+					<video class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" src="<?php echo get_stylesheet_directory_uri(); ?>/video/kitchen-aurora.mp4" poster="<?php echo get_stylesheet_directory_uri(); ?>/img/home/kitchen-aurora-poster.webp" autoplay muted loop playsinline preload="metadata"></video>
 				</div>
 			</div>
 
@@ -96,32 +84,17 @@ include 'header.php';
 				<div class="row g-2">
 					<div class="col-12">
 						<div class="about-photo ratio">
-							<img
-								src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/about-1.webp"
-								class="object-fit-cover"
-								loading="lazy"
-								alt="Салон Мозаика"
-							/>
+							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/about-1.webp" class="object-fit-cover" loading="lazy" alt="Салон Мозаика" />
 						</div>
 					</div>
 					<div class="col-6 d-none d-lg-block">
 						<div class="about-photo-small ratio">
-							<img
-								src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/about-2.webp"
-								class="object-fit-cover"
-								loading="lazy"
-								alt="Кухня в салоне"
-							/>
+							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/about-2.webp" class="object-fit-cover" loading="lazy" alt="Кухня в салоне" />
 						</div>
 					</div>
 					<div class="col-6 d-none d-lg-block">
 						<div class="about-photo-small ratio">
-							<img
-								src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/about-3.webp"
-								class="object-fit-cover"
-								loading="lazy"
-								alt="Подбор материалов"
-							/>
+							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/about-3.webp" class="object-fit-cover" loading="lazy" alt="Подбор материалов" />
 						</div>
 					</div>
 				</div>
@@ -136,14 +109,7 @@ include 'header.php';
 						их мечты.
 					</p>
 
-					<button
-						type="button"
-						class="read-more collapsed d-flex d-lg-none align-items-center align-self-start fs-6 fw-medium text-success"
-						data-bs-toggle="collapse"
-						data-bs-target="#about-hidden"
-						aria-controls="about-hidden"
-						aria-expanded="false"
-					>
+					<button type="button" class="read-more collapsed d-flex d-lg-none align-items-center align-self-start fs-6 fw-medium text-success" data-bs-toggle="collapse" data-bs-target="#about-hidden" aria-controls="about-hidden" aria-expanded="false">
 						<span class="read-more-closed">Читать дальше</span>
 						<span class="read-more-opened">Свернуть</span>
 						<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/ico-chevron.svg" width="24" height="24" alt="" />
@@ -154,13 +120,7 @@ include 'header.php';
 							<div class="d-flex flex-column gap-3">
 								<h3 class="fw-semibold text-body">Почему нам доверяют?</h3>
 								<div class="trust-item d-flex gap-3">
-									<img
-										src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/ico-trust-1.svg"
-										class="flex-shrink-0"
-										width="40"
-										height="40"
-										alt=""
-									/>
+									<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/ico-trust-1.svg" class="flex-shrink-0" width="40" height="40" alt="" />
 									<div>
 										<h4 class="mb-2 fw-medium text-success">
 											Официальное качество
@@ -174,13 +134,7 @@ include 'header.php';
 									</div>
 								</div>
 								<div class="trust-item d-flex gap-3">
-									<img
-										src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/ico-trust-2.svg"
-										class="flex-shrink-0"
-										width="40"
-										height="40"
-										alt=""
-									/>
+									<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/ico-trust-2.svg" class="flex-shrink-0" width="40" height="40" alt="" />
 									<div>
 										<h4 class="mb-2 fw-medium text-success">
 											Индивидуальный подход
@@ -195,13 +149,7 @@ include 'header.php';
 									</div>
 								</div>
 								<div class="trust-item d-flex gap-3">
-									<img
-										src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/ico-trust-3.svg"
-										class="flex-shrink-0"
-										width="40"
-										height="40"
-										alt=""
-									/>
+									<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/ico-trust-3.svg" class="flex-shrink-0" width="40" height="40" alt="" />
 									<div>
 										<h4 class="mb-2 fw-medium text-success">
 											Свобода выбора
@@ -229,15 +177,11 @@ include 'header.php';
 						<span>Проектов</span>
 					</div>
 					<div class="col d-flex flex-column ps-2 border-start">
-						<strong class="display-1 fw-normal lh-1 text-success"
-							>24<small class="fs-1">/7</small></strong
-						>
+						<strong class="display-1 fw-normal lh-1 text-success">24<small class="fs-1">/7</small></strong>
 						<span>Поддержка</span>
 					</div>
 					<div class="col d-flex flex-column ps-2 border-start">
-						<strong class="display-1 fw-normal lh-1 text-success"
-							>9<small class="fs-1">+</small></strong
-						>
+						<strong class="display-1 fw-normal lh-1 text-success">9<small class="fs-1">+</small></strong>
 						<span>лет опыта</span>
 					</div>
 				</div>
