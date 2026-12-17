@@ -3,7 +3,7 @@
  * Template Name: Главная
  * Template Post Type: page
  */
-
+test
 include 'header.php';
 ?>
 
