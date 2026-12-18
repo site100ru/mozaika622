@@ -3494,6 +3494,24 @@ footer {
 		max-width: none;
 		padding-inline: 20px;
 	}
+
+	/* Высота как на mozaikatemplate: 71px (логотип 61px + 5px сверху/снизу) */
+	#sliding-header .header-nav-bottom {
+		min-height: 71px;
+		padding-block: 0 !important;
+	}
+
+	#sliding-header .navbar-brand {
+		padding-block: 5px;
+	}
+
+	/* Логотип пропорционально уменьшается, если не хватает места */
+	#sliding-header .navbar-brand img {
+		width: clamp(150px, 11vw, 200px);
+		height: auto;
+		max-height: 61px;
+		object-fit: contain;
+	}
 }
 
 @media (min-width: 1400px) {
@@ -4401,3 +4419,30 @@ footer#footer .footer-end p:last-child {
 }
 
 /*** END NEW DESIGN: ПОДВАЛ ***/
+
+/*** Анимация заголовка и подзаголовка Hero (как на vliga62.ru) ***/
+@keyframes heroSlideUpFade {
+	0% {
+		opacity: 0;
+		transform: translateY(40px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	h1.home-title,
+	.home-subtitle {
+		animation: heroSlideUpFade 0.8s ease-out both;
+	}
+
+	h1.home-title {
+		animation-delay: 0.2s;
+	}
+
+	.home-subtitle {
+		animation-delay: 0.4s;
+	}
+}
