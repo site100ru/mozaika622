@@ -203,12 +203,12 @@
 		<div class="row gx-4 gy-3">
 			<div class="col-lg-6">
 				<a href="#" class="portfolio-item-link" data-bs-toggle="modal" data-bs-target="#orderModal" data-action="cucina-5">
-					<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/pages/action-banner-cucina-5.webp" class="img-fluid rounded w-100" width="636" height="424" alt="Скидка 5% на все кухни CUCINA. Срок действия акции с 1 по 31 декабря" loading="lazy" />
+					<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/actions/action-1.webp" class="img-fluid rounded w-100" width="636" height="424" alt="Скидка 5% на все кухни CUCINA. Акция действует до 31 декабря" loading="lazy" />
 				</a>
 			</div>
 			<div class="col-lg-6">
 				<a href="#" class="portfolio-item-link" data-bs-toggle="modal" data-bs-target="#orderModal" data-action="cucina-mdf-10">
-					<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/pages/action-banner-mdf-10.webp" class="img-fluid rounded w-100" width="636" height="424" alt="Скидка 10% на кухни с фасадами из МДФ Эмаль. Срок действия акции с 1 по 31 декабря" loading="lazy" />
+					<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/actions/action-2.webp" class="img-fluid rounded w-100" width="636" height="424" alt="Скидка 10% на кухни с фасадами из МДФ Эмаль. Срок действия акции с 1 по 31 декабря" loading="lazy" />
 				</a>
 			</div>
 		</div>

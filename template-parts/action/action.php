@@ -15,15 +15,15 @@
 // Массив с данными акций
 $actions_data = [
 	[
-		"image_path" => get_stylesheet_directory_uri() . "/img/pages/action-banner-cucina-5.webp",
-		"alt_text" => "Скидка 5% на все кухни CUCINA. Срок действия акции с 1 по 31 декабря",
+		"image_path" => get_stylesheet_directory_uri() . "/img/actions/action-1.webp",
+		"alt_text" => "Скидка 5% на все кухни CUCINA. Акция действует до 31 декабря",
 		"order" => 1,
 		"category" => "kitchen, home, cucina",
 		"modal_data" => "cucina-5",
-		"description" => "Скидка 5% на все кухни CUCINA. Срок действия акции с 1 по 31 декабря",
+		"description" => "Скидка 5% на все кухни CUCINA. Акция действует до 31 декабря",
 	],
 	[
-		"image_path" => get_stylesheet_directory_uri() . "/img/pages/action-banner-mdf-10.webp",
+		"image_path" => get_stylesheet_directory_uri() . "/img/actions/action-2.webp",
 		"alt_text" => "Скидка 10% на кухни с фасадами из МДФ Эмаль. Срок действия акции с 1 по 31 декабря",
 		"order" => 2,
 		"category" => "kitchen, home, cucina",
@@ -31,20 +31,36 @@ $actions_data = [
 		"description" => "Скидка 10% на кухни с фасадами из МДФ Эмаль. Срок действия акции с 1 по 31 декабря",
 	],
 	[
-		"image_path" => get_stylesheet_directory_uri() . "/img/pages/action-repeat-order.webp",
-		"alt_text" => "На повторный заказ скидка 10%. Акция действует до 28 февраля",
+		"image_path" => get_stylesheet_directory_uri() . "/img/actions/action-3.webp",
+		"alt_text" => "На повторный заказ скидка 10%. Акция действует до 31 декабря",
 		"order" => 3,
 		"category" => "kitchen, closets",
 		"modal_data" => "repeat-order",
-		"description" => "На повторный заказ скидка 10%. Акция действует до 28 февраля",
+		"description" => "На повторный заказ скидка 10%. Акция действует до 31 декабря",
 	],
 	[
-		"image_path" => get_stylesheet_directory_uri() . "/img/pages/action-kitchen-closet.webp",
-		"alt_text" => "При единовременной покупке кухни и шкафа скидка на общий заказ 20%. Акция действует до 28 февраля",
+		"image_path" => get_stylesheet_directory_uri() . "/img/actions/action-4.webp",
+		"alt_text" => "При заказе кухни от 100 000 ₽ пластиковая столешница в подарок. Акция действует до 31 декабря",
 		"order" => 4,
+		"category" => "kitchen",
+		"modal_data" => "gift-plastic-tabletop",
+		"description" => "При заказе кухни от 100 000 ₽ пластиковая столешница в подарок. Акция действует до 31 декабря",
+	],
+	[
+		"image_path" => get_stylesheet_directory_uri() . "/img/actions/action-5.webp",
+		"alt_text" => "При единовременной покупке кухни и шкафа скидка на общий заказ 20%. Акция действует до 31 декабря",
+		"order" => 5,
 		"category" => "kitchen, closets, cucina",
 		"modal_data" => "discount-20",
-		"description" => "При единовременной покупке кухни и шкафа скидка на общий заказ 20%. Акция действует до 28 февраля",
+		"description" => "При единовременной покупке кухни и шкафа скидка на общий заказ 20%. Акция действует до 31 декабря",
+	],
+	[
+		"image_path" => get_stylesheet_directory_uri() . "/img/actions/action-6.webp",
+		"alt_text" => "При заказе кухни пластиковая столешница в подарок. Акция действует до 31 декабря",
+		"order" => 6,
+		"category" => "kitchen",
+		"modal_data" => "gift-tabletop",
+		"description" => "При заказе кухни пластиковая столешница в подарок. Акция действует до 31 декабря",
 	],
 ];
 
@@ -107,7 +123,7 @@ $total_actions = count($displayed_actions);
  * - 3 карточки: по 4 колонки каждая (3 в ряд на десктопе)
  * - 4 карточки: по 6 колонок каждая (2 в ряд, всего 2 ряда)
  * - 5 карточек: первые 2 по 6 колонок, остальные 3 по 4 колонки (макет 2+3)
- * - 6 карточек: все по 4 колонки (2 ряда по 3 карточки)
+ * - 6 карточек: по 6 колонок (3 ряда по 2 карточки)
  * - 7 карточек: первые 4 по 6 колонок (2 ряда по 2), остальные 3 по 4 колонки
  * - 8 карточек: первые 2 по 6 колонок, следующие 6 по 4 колонки
  * - Больше 8: все по 4 колонки
@@ -132,7 +148,7 @@ function get_column_classes($total, $index)
 				return "col-lg-4"; // Остальные 3: по 4 колонки
 			}
 		case 6:
-			return "col-lg-4"; // 6 карточек: десктоп 2 ряда по 3 карточки (4 колонки), планшет по 12 колонок
+			return "col-lg-6"; // 6 карточек: 3 ряда по 2 карточки (как в макете страницы акций)
 		case 7:
 			if ($index < 2) {
 				return "col-lg-6"; // Первые 2 по 6 колонок (2 строки)
