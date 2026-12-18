@@ -3217,6 +3217,21 @@ footer {
 	margin-top: 7px;
 }
 
+/* Списки в описании товара */
+.single-product-text ul,
+.single-product-text ol {
+	margin: 7px 0;
+	padding-left: 1.5em;
+}
+
+.single-product-text li+li {
+	margin-top: 4px;
+}
+
+.single-product-text li::marker {
+	color: var(--nd-green);
+}
+
 .single-product-gallery .carousel-item {
 	height: auto;
 	background: none;
