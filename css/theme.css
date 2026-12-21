@@ -2050,10 +2050,6 @@ footer {
 	background: rgba(255, 255, 255, 0.75);
 }
 
-.ideas-section .approximation:hover .project-container-2-footer {
-	background: #fff;
-}
-
 .ideas-section .project-container-2-footer h3 {
 	font-size: 24px;
 	font-weight: 500;
@@ -3874,11 +3870,6 @@ footer#footer .footer-end a.footer-map-link {
 	padding: 7px 20px;
 	background: rgba(255, 255, 255, 0.8);
 	transition: background-color 0.8s ease;
-}
-
-.approximation:hover .project-container-2-footer,
-.approximation:hover>h3 {
-	background: #fff;
 }
 
 .project-container-2-footer .row {
