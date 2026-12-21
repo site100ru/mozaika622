@@ -4024,6 +4024,12 @@ a:focus-visible .hover-image-card .image-hover {
 	padding-top: 0.5rem;
 }
 
+@media (min-width: 992px) {
+	.pagination {
+		padding-top: 40px;
+	}
+}
+
 .pagination .page-link {
 	display: flex;
 	align-items: center;
