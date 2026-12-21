@@ -3626,7 +3626,7 @@ footer {
 footer#footer {
 	padding: 0 0 1rem;
 	border-top: 0;
-	background: none;
+	background: #fff;
 	font-size: 14px;
 	line-height: 1.5;
 	text-align: center;
