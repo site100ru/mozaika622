@@ -377,3 +377,89 @@ function mozaika_portfolio_modal_text( $post_id ) {
 	$html = preg_replace( '/<p>(\s*(?:<[^>]+>\s*)*Стоимость)/u', '<p class="portfolio-modal-price">$1', $html );
 	return '<div class="portfolio-modal-text">' . wp_kses_post( $html ) . '</div>';
 }
+
+
+/**
+ * Поле «Рубрики портфолио» у верхних категорий товаров (Товары → Категории).
+ * Задаёт, из каких рубрик портфолио выводить «Последние выполненные работы» на странице товара
+ * (woocommerce/single-product.php). Если ничего не отмечено — берётся рубрика с таким же названием.
+ */
+function mozaika_cat_portfolio_field_html( $term = null ) {
+	if ( $term && $term->parent != 0 ) {
+		return; // работает только для верхних категорий
+	}
+	$portfolio_cats = get_terms( array( 'taxonomy' => 'portfolio-cat', 'hide_empty' => false ) );
+	if ( is_wp_error( $portfolio_cats ) || ! $portfolio_cats ) {
+		return;
+	}
+	$selected = $term ? array_map( 'intval', (array) get_term_meta( $term->term_id, 'nd_portfolio_cats', true ) ) : array();
+	$hint     = 'Из этих рубрик выводятся «Последние выполненные работы» на странице товара (подрубрики включаются автоматически). Если ничего не отмечено — берётся рубрика портфолио с таким же названием, а если её нет (или в ней нет работ) — выводятся просто последние работы. Только для верхних категорий.';
+
+	ob_start();
+	wp_nonce_field( 'nd_portfolio_cats_save', 'nd_portfolio_cats_nonce' );
+	echo '<input type="hidden" name="nd_portfolio_cats[]" value="0" />';
+	foreach ( $portfolio_cats as $pc ) {
+		printf(
+			'<label style="display:block;margin:0 0 4px%s"><input type="checkbox" name="nd_portfolio_cats[]" value="%d"%s /> %s <span style="color:#888">(%d)</span></label>',
+			$pc->parent ? ';padding-left:20px' : '',
+			$pc->term_id,
+			checked( in_array( $pc->term_id, $selected, true ), true, false ),
+			esc_html( $pc->name ),
+			$pc->count
+		);
+	}
+	echo '<p class="description">' . esc_html( $hint ) . '</p>';
+	$fields = ob_get_clean();
+
+	if ( $term ) : ?>
+	<tr class="form-field">
+		<th scope="row">Рубрики портфолио</th>
+		<td><?php echo $fields; ?></td>
+	</tr>
+	<?php else : ?>
+	<div class="form-field">
+		<label>Рубрики портфолио</label>
+		<?php echo $fields; ?>
+	</div>
+	<?php endif;
+}
+add_action( 'product_cat_add_form_fields', function () { mozaika_cat_portfolio_field_html(); } );
+add_action( 'product_cat_edit_form_fields', function ( $term ) { mozaika_cat_portfolio_field_html( $term ); } );
+
+function mozaika_cat_portfolio_field_save( $term_id ) {
+	if ( ! isset( $_POST['nd_portfolio_cats_nonce'] ) || ! wp_verify_nonce( $_POST['nd_portfolio_cats_nonce'], 'nd_portfolio_cats_save' ) ) {
+		return;
+	}
+	$ids = array_values( array_filter( array_map( 'intval', (array) ( $_POST['nd_portfolio_cats'] ?? array() ) ) ) );
+	if ( $ids ) {
+		update_term_meta( $term_id, 'nd_portfolio_cats', $ids );
+	} else {
+		delete_term_meta( $term_id, 'nd_portfolio_cats' );
+	}
+}
+add_action( 'created_product_cat', 'mozaika_cat_portfolio_field_save' );
+add_action( 'edited_product_cat', 'mozaika_cat_portfolio_field_save' );
+
+/**
+ * ID рубрик портфолио для товара: по всем его верхним категориям
+ * (сначала выбор из поля «Рубрики портфолио», иначе рубрика с таким же названием).
+ */
+function mozaika_product_portfolio_cats( $product_id ) {
+	$ids = array();
+	foreach ( wc_get_product_terms( $product_id, 'product_cat' ) as $cat ) {
+		$top = $cat;
+		while ( $top && ! is_wp_error( $top ) && $top->parent != 0 ) {
+			$top = get_term( $top->parent, 'product_cat' );
+		}
+		if ( ! $top || is_wp_error( $top ) ) {
+			continue;
+		}
+		$chosen = array_filter( array_map( 'intval', (array) get_term_meta( $top->term_id, 'nd_portfolio_cats', true ) ) );
+		if ( $chosen ) {
+			$ids = array_merge( $ids, $chosen );
+		} elseif ( $same = get_term_by( 'name', $top->name, 'portfolio-cat' ) ) {
+			$ids[] = $same->term_id;
+		}
+	}
+	return array_values( array_unique( $ids ) );
+}

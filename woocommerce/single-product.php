@@ -95,22 +95,29 @@
 <?php if ( $single_product_type != 'sale' ) : ?>
 <!-- Section Portfolio -->
 <?php
-	// Последние работы: для шкафов — из категории портфолио «Шкафы», для остальных — «Кухни» (если такие категории есть)
+	// Последние работы — только из рубрик портфолио, связанных с верхней категорией товара
+	// (поле «Рубрики портфолио» у категории товара, см. mozaika_product_portfolio_cats в functions.php).
+	// Нет связанных рубрик (или в них нет работ) — выводятся просто последние работы.
+	$portfolio_cats = mozaika_product_portfolio_cats( get_queried_object_id() );
 	$args = array(
 		'post_type'      => 'portfolio',
 		'posts_per_page' => 6,
 	);
-	$portfolio_cat = get_term_by( 'name', $single_product_type == 'closet' ? 'Шкафы' : 'Кухни', 'portfolio-cat' );
-	if ( $portfolio_cat ) {
-		$args['tax_query'] = array(
-			array(
-				'taxonomy' => 'portfolio-cat',
-				'field'    => 'term_id',
-				'terms'    => $portfolio_cat->term_id,
+	$query = null;
+	if ( $portfolio_cats ) {
+		$query = new WP_Query( $args + array(
+			'tax_query' => array(
+				array(
+					'taxonomy' => 'portfolio-cat',
+					'field'    => 'term_id',
+					'terms'    => $portfolio_cats,
+				),
 			),
-		);
+		) );
 	}
-	$query = new WP_Query( $args );
+	if ( ! $query || ! $query->have_posts() ) {
+		$query = new WP_Query( $args );
+	}
 ?>
 <?php if ( $query->have_posts() ) : ?>
 <section class="archive-portfolio-section section-portfolio">
