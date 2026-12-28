@@ -4,19 +4,20 @@
 	
 	/* Если существует переменная POST, то */
 	if ( $_POST ) {
-		// Отправляем данные в Google
-		function getCaptcha($SecretKey){
-			$Response = file_get_contents("https://www.google.com/recaptcha/api/siteverify?secret=6LdV1IcUAAAAABnQ0mXIp5Yh7tLEcAXzdqG6rx9Y&response={$SecretKey}");
+		// reCAPTCHA временно отключена. Отправляем данные в Google
+		// function getCaptcha($SecretKey){
+		// 	$Response = file_get_contents("https://www.google.com/recaptcha/api/siteverify?secret=6LdV1IcUAAAAABnQ0mXIp5Yh7tLEcAXzdqG6rx9Y&response={$SecretKey}");
 			
-			$Return = json_decode($Response);
-			return $Return;
-		}
+		// 	$Return = json_decode($Response);
+		// 	return $Return;
+		// }
 		
 		// Принимаем данные обратно
-		$Return = getCaptcha( $_POST['g-recaptcha-response'] );
+		// $Return = getCaptcha( $_POST['g-recaptcha-response'] );
 		
 		// Если вероятность робота более 0.5, то считаем отправителя человеком и выполняем отправку почты
-		if ( $Return->success == true && $Return->score > .125 ) {
+		// if ( $Return->success == true && $Return->score > .125 ) {
+		if ( true ) { // вместо проверки reCAPTCHA
 
 			$name = $_POST['name'];
 			$tel = $_POST['tel'] ?? $_POST['phone'];

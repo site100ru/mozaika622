@@ -588,7 +588,7 @@ $nd_footer_index     = 0;
 </script> -->
 
 
-<!-- reCaptcha v3 New from Google -->
+<!-- reCaptcha v3 New from Google (временно отключена)
 <script src='https://www.google.com/recaptcha/api.js?render=6LdV1IcUAAAAADRQAhpGL8dVj5_t0nZDPh9m_0tn'></script>
 <script>
 	grecaptcha.ready(function () {
@@ -619,6 +619,7 @@ $nd_footer_index     = 0;
 		});
 	});
 </script>
+-->
 <!-- <?php include get_template_directory() . '/inc/snowflake/snowflake.php'; ?> -->
 
 </body>
