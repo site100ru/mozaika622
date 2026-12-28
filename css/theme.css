@@ -3380,6 +3380,10 @@ footer {
 	transform: rotate(225deg);
 }
 
+.header-nav-bottom .navbar-nav>.d-xl-inline {
+	display: none !important;
+}
+
 .header-nav-bottom .dropdown-menu {
 	--bs-dropdown-min-width: 200px;
 	margin-top: 8px;
@@ -4005,6 +4009,7 @@ a:focus-visible .hover-image-card .image-hover {
 	.nav-scroller .nav {
 		gap: 1.5rem;
 		width: max-content;
+		max-width: 100%;
 		padding: 0.25rem;
 		border: 1px solid rgba(36, 36, 36, 0.3);
 		border-radius: 50rem;
