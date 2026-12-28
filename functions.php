@@ -468,8 +468,19 @@ add_filter( 'woocommerce_get_image_size_thumbnail', function () {
 	return array( 'width' => 832, 'height' => 0, 'crop' => 0 );
 }, 20 );
 
-add_action( 'init', function () {
+/* При активации темы WooCommerce в фоне создаёт недостающие миниатюры, включая размеры карточек */
+add_filter( 'woocommerce_regenerate_images_intermediate_image_sizes', function ( $sizes ) {
+	return array_merge( $sizes, array( 'card-kitchen', 'card-square' ) );
+} );
+add_action( 'after_switch_theme', function () {
 	if ( class_exists( 'WC_Regenerate_Images' ) ) {
-		add_action( 'after_switch_theme', array( 'WC_Regenerate_Images', 'maybe_regenerate_images' ) );
+		WC_Regenerate_Images::queue_image_regeneration();
 	}
 }, 20 );
+
+/* Миниатюры карточек каталога под макет, x2 для чёткости: кухни 416×308, остальные разделы 416×416.
+   Используются в woocommerce/content-kitchen.php и content-closets.php. */
+add_action( 'after_setup_theme', function () {
+	add_image_size( 'card-kitchen', 832, 616, true );
+	add_image_size( 'card-square', 832, 832, true );
+} );
