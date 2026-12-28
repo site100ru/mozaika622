@@ -484,3 +484,32 @@ add_action( 'after_setup_theme', function () {
 	add_image_size( 'card-kitchen', 832, 616, true );
 	add_image_size( 'card-square', 832, 832, true );
 } );
+
+
+/* Админка, «Наши работы»: фильтр по категории портфолио и колонка с категорией */
+add_action( 'restrict_manage_posts', function ( $post_type ) {
+	if ( 'portfolio' !== $post_type ) {
+		return;
+	}
+	wp_dropdown_categories( array(
+		'taxonomy'        => 'portfolio-cat',
+		'name'            => 'portfolio-cat',
+		'value_field'     => 'slug',
+		'selected'        => get_query_var( 'portfolio-cat' ),
+		'show_option_all' => 'Все категории',
+		'show_count'      => true,
+		'hierarchical'    => true,
+		'hide_empty'      => false,
+		'orderby'         => 'name',
+	) );
+} );
+add_filter( 'manage_taxonomies_for_portfolio_columns', function ( $taxonomies ) {
+	$taxonomies['portfolio-cat'] = 'portfolio-cat';
+	return $taxonomies;
+} );
+add_filter( 'manage_portfolio_posts_columns', function ( $columns ) {
+	if ( isset( $columns['taxonomy-portfolio-cat'] ) ) {
+		$columns['taxonomy-portfolio-cat'] = 'Категория';
+	}
+	return $columns;
+} );
