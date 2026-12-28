@@ -4099,6 +4099,22 @@ a:focus-visible .hover-image-card .image-hover {
 	opacity: 0.7;
 }
 
+/* Окно с фото товара во весь экран */
+.product-lightbox .photo-lightbox-img {
+	max-height: 90vh;
+}
+
+.product-lightbox .carousel-control-prev-icon,
+.product-lightbox .carousel-control-next-icon {
+	width: 28px;
+	height: 28px;
+	background: url(../img/ico/left-arrow.svg) center / contain no-repeat;
+}
+
+.product-lightbox .carousel-control-next-icon {
+	background-image: url(../img/ico/right-arrow.svg);
+}
+
 /*** END NEW DESIGN: ГАЛЕРЕЯ ТОВАРА ***/
 
 /*** NEW DESIGN: АКЦИИ ***/
