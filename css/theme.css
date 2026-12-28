@@ -3530,6 +3530,12 @@ footer {
 	}
 }
 
+@media (min-width: 1500px) {
+	#sliding-header a.nav-link {
+		line-height: 23px;
+	}
+}
+
 @media (min-width: 1400px) {
 	#sliding-header .header-nav-bottom>.container {
 		padding-inline: 40px;
