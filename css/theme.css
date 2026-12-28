@@ -1800,11 +1800,6 @@ footer {
 	opacity: 0.7;
 }
 
-.portfolio-modal-slider,
-.portfolio-modal-slider .carousel-inner {
-	height: 100%;
-}
-
 .portfolio-modal-img {
 	display: block;
 	width: 100%;
@@ -1830,7 +1825,7 @@ footer {
 	color: var(--nd-dark);
 }
 
-.portfolio-modal-text p + p {
+.portfolio-modal-text :is(p, ul) + p {
 	margin-top: 12px;
 }
 
@@ -1844,11 +1839,9 @@ footer {
 	gap: 10px;
 	margin-top: 14px;
 	padding-left: 26px;
-	color: var(--nd-dark);
-	line-height: 1.25;
 }
 
-.portfolio-modal-price {
+.portfolio-modal-text .portfolio-modal-price {
 	margin-top: 32px;
 	color: var(--nd-dark);
 }
@@ -1889,7 +1882,7 @@ footer {
 		font-size: 16px;
 	}
 
-	.portfolio-modal-price {
+	.portfolio-modal-text .portfolio-modal-price {
 		margin-top: 20px;
 	}
 
