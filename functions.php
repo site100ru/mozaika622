@@ -412,16 +412,16 @@ function mozaika_cat_portfolio_field_html( $term = null ) {
 	$fields = ob_get_clean();
 
 	if ( $term ) : ?>
-	<tr class="form-field">
-		<th scope="row">Рубрики портфолио</th>
-		<td><?php echo $fields; ?></td>
-	</tr>
-	<?php else : ?>
-	<div class="form-field">
-		<label>Рубрики портфолио</label>
-		<?php echo $fields; ?>
-	</div>
-	<?php endif;
+<tr class="form-field">
+	<th scope="row">Рубрики портфолио</th>
+	<td><?php echo $fields; ?></td>
+</tr>
+<?php else : ?>
+<div class="form-field">
+	<label>Рубрики портфолио</label>
+	<?php echo $fields; ?>
+</div>
+<?php endif;
 }
 add_action( 'product_cat_add_form_fields', function () { mozaika_cat_portfolio_field_html(); } );
 add_action( 'product_cat_edit_form_fields', function ( $term ) { mozaika_cat_portfolio_field_html( $term ); } );
@@ -463,3 +463,13 @@ function mozaika_product_portfolio_cats( $product_id ) {
 	}
 	return array_values( array_unique( $ids ) );
 }
+
+add_filter( 'woocommerce_get_image_size_thumbnail', function () {
+	return array( 'width' => 832, 'height' => 0, 'crop' => 0 );
+}, 20 );
+
+add_action( 'init', function () {
+	if ( class_exists( 'WC_Regenerate_Images' ) ) {
+		add_action( 'after_switch_theme', array( 'WC_Regenerate_Images', 'maybe_regenerate_images' ) );
+	}
+}, 20 );
