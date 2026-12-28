@@ -135,3 +135,69 @@ document.addEventListener("show.bs.modal", function (e) {
 		item.classList.toggle("active", i === index);
 	});
 });
+
+/**
+ * Каталог товаров: пагинация без перезагрузки страницы.
+ * Загружает обычную страницу пагинации и подставляет из неё карточки. Если запрос не удался — обычный переход.
+ */
+(function () {
+	if (!document.querySelector("#catalog.archive-product-section")) return;
+
+	var loadedPath = location.pathname;
+	var request = null;
+
+	function load(url, selector, onFail, onDone) {
+		if (request) request.abort();
+		var current = request = new AbortController();
+		var target = document.querySelector(selector);
+		target.classList.add("is-loading");
+
+		fetch(url, { signal: current.signal })
+			.then(function (response) {
+				if (!response.ok) throw new Error(response.status);
+				return response.text();
+			})
+			.then(function (html) {
+				if (current.signal.aborted) return;
+				var fresh = new DOMParser().parseFromString(html, "text/html").querySelector(selector);
+				if (!fresh) throw new Error("no catalog");
+				target.innerHTML = fresh.innerHTML;
+				loadedPath = new URL(url, location.href).pathname;
+				if (onDone) onDone();
+			})
+			.catch(function (error) {
+				if (error.name !== "AbortError") onFail();
+			})
+			.finally(function () {
+				target.classList.remove("is-loading");
+			});
+	}
+
+	document.addEventListener("click", function (e) {
+		var link = e.target.closest("#catalog .pagination a.page-link");
+		if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+		e.preventDefault();
+
+		var url = link.href;
+		var pane = link.closest(".tab-pane");
+		load(url, pane ? "#" + pane.id : "#catalog > .container", function () {
+			location.href = url;
+		}, function () {
+			var referer = location.href;
+			history.pushState(null, "", url);
+			document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+			if (window.ym) ym(55290793, "hit", url, { referer: referer });
+		});
+	});
+
+	/* Кнопки браузера «Назад» и «Вперёд» */
+	window.addEventListener("popstate", function () {
+		if (location.pathname === loadedPath) {
+			if (request) request.abort();
+			return;
+		}
+		load(location.href, "#catalog > .container", function () {
+			location.reload();
+		});
+	});
+})();

@@ -4067,6 +4067,11 @@ a:focus-visible .hover-image-card .image-hover {
 	}
 }
 
+#catalog .is-loading {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
 /*** END NEW DESIGN: ПАГИНАЦИЯ ***/
 
 /*** NEW DESIGN: ГАЛЕРЕЯ ТОВАРА ***/
