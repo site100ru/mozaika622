@@ -29,6 +29,7 @@
 	if ( is_wp_error( $tabs ) ) {
 		$tabs = array();
 	}
+	$tabs = array_values( $tabs );
 
 	// Активный таб — текущая подкатегория, на странице корневой категории — первый
 	$active_tab = 0;
