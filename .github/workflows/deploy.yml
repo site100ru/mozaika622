@@ -8,7 +8,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Connect to server
+      - name: Deploy to site100.ru/mozaika622
         uses: appleboy/ssh-action@v0.1.10
         with:
           host: ${{ secrets.MOZAIKA_HOST }}
@@ -20,6 +20,33 @@ jobs:
 
             # Клонируем репозиторий в папку (только для первой выгрузки!!!)
             #git clone https://github.com/site100ru/mozaika622.git .
+
+            # Клонируем репозиторий в папку
+            # git pull
+            git fetch origin
+            git reset --hard origin/main
+
+            # Если кто то изменил файлы на сервере минуя GitHub, перезаписываем версию на сервере из GitHub
+            # git reset --hard HEAD
+            # git pull origin main
+
+      # Новая тема на боевом сайте: отдельная папка, старая тема mozaika-child не затрагивается
+      - name: Deploy to мозаика62.рф
+        uses: appleboy/ssh-action@v0.1.10
+        with:
+          host: ${{ secrets.MOZAIKA_HOST }}
+          username: ${{ secrets.MOZAIKA_USER }}
+          key: ${{ secrets.MOZAIKA_KEY }}
+          script: |
+            set -e
+            cd ~/mozaika/public_html/wp-content/themes
+
+            # Первая выгрузка: папки ещё нет, клонируем
+            if [ ! -d mozaika622 ]; then
+              git clone https://github.com/site100ru/mozaika622.git mozaika622
+            fi
+
+            cd mozaika622
 
             # Клонируем репозиторий в папку
             # git pull
