@@ -78,6 +78,7 @@ get_header();
 					</div>
 				</a>
 			</div>
+			<?php /* Скрыто: в этих категориях нет товаров
 			<div class="col-lg-6">
 				<a href="#">
 					<div class="approximation project-container-2 services">
@@ -134,6 +135,7 @@ get_header();
 					</div>
 				</a>
 			</div>
+			*/ ?>
 		</div>
 	</div>
 </section>

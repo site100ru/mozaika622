@@ -65,7 +65,9 @@
 			<nav class="home-categories d-flex align-items-center gap-4 p-1 border border-white border-opacity-75 rounded-pill small fw-medium text-uppercase">
 				<a href="<?php echo home_url('/product-category/кухни/'); ?>" class="d-flex align-items-center px-4 py-3 rounded-pill active">Кухни</a>
 				<a href="<?php echo home_url('/product-category/шкафы/'); ?>" class="d-flex align-items-center px-4 py-3 rounded-pill">Шкафы</a>
+				<?php /* Скрыто: в категории нет товаров
 				<a href="<?php echo home_url('/product-category/гардеробные/'); ?>" class="d-flex align-items-center px-4 py-3 rounded-pill">Гардеробные</a>
+				*/ ?>
 				<a href="<?php echo home_url('/каталог/'); ?>" class="link-arrow d-flex align-items-center gap-3 px-4 py-3 rounded-pill">Весь каталог</a>
 			</nav>
 		</div>
