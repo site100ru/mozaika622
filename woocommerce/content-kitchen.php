@@ -28,7 +28,7 @@ if ( empty( $product ) || ! $product->is_visible() ) {
 <div class="col-md-6 col-lg-4">
 	<div class="approximation project-container-2 rounded">
 		<a href="<?php the_permalink(); ?>" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">
-			<?php echo woocommerce_get_product_thumbnail(); ?>
+			<?php echo woocommerce_get_product_thumbnail( 'card-kitchen' ); ?>
 			<div class="card-wrapper project-container-2-footer">
 				<div class="row flex-nowrap align-items-center justify-content-between gap-3 m-0">
 					<div class="col-12">

@@ -2837,11 +2837,13 @@ footer {
 	right: 17px;
 }
 
-.about-slider .carousel-item {
+.about-slider .carousel-item,
+.single-product-gallery .single-product-img {
 	cursor: pointer;
 }
 
-.about-slider .carousel-item::after {
+.about-slider .carousel-item::after,
+.single-product-gallery .single-product-img::after {
 	content: "";
 	position: absolute;
 	inset: 0;
@@ -2851,7 +2853,8 @@ footer {
 	pointer-events: none;
 }
 
-.about-slider .carousel-item:hover::after {
+.about-slider .carousel-item:hover::after,
+.single-product-gallery .single-product-img:hover::after {
 	opacity: 1;
 }
 
@@ -4073,6 +4076,10 @@ a:focus-visible .hover-image-card .image-hover {
 .single-product-gallery .single-product-img img {
 	object-position: center;
 	transition: transform 0.6s;
+}
+
+.single-product-gallery .single-product-img:hover img {
+	transform: scale(1.06);
 }
 
 .single-product-gallery .gallery-arrow {

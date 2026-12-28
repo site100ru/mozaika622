@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 /**
- * Фото в каруселях «О фабрике»: лупа при наведении, по клику — модалка во весь экран
+ * Фото в каруселях «О фабрике» и в галерее товара: лупа при наведении, по клику — модалка во весь экран
  * со всеми фото этой карусели, начиная с текущего.
  */
 document.addEventListener("DOMContentLoaded", function () {
@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	var slider = lightbox.querySelector(".carousel");
 	var indicators = lightbox.querySelector(".carousel-indicators");
 
-	document.querySelectorAll(".about-slider").forEach(function (gallery) {
+	document.querySelectorAll(".about-slider, .single-product-gallery").forEach(function (gallery) {
 		var images = gallery.querySelectorAll(".carousel-item img");
 
 		images.forEach(function (img, index) {
@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 					var dot = document.createElement("button");
 					dot.type = "button";
-					dot.setAttribute("data-bs-target", "#photoLightboxSlides");
+					dot.setAttribute("data-bs-target", "#photo-lightbox-slides");
 					dot.setAttribute("data-bs-slide-to", i);
 					dot.setAttribute("aria-label", "Фото " + (i + 1));
 					if (i === index) dot.className = "active";
