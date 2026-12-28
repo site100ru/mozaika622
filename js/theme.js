@@ -131,8 +131,10 @@ function modalClose() {
 document.addEventListener("show.bs.modal", function (e) {
 	if (e.target.id !== "productModal" || !e.relatedTarget) return;
 	var index = Number(e.relatedTarget.dataset.photo);
-	e.target.querySelectorAll(".carousel-item").forEach(function (item, i) {
-		item.classList.toggle("active", i === index);
+	[".carousel-item", ".carousel-indicators button"].forEach(function (selector) {
+		e.target.querySelectorAll(selector).forEach(function (item, i) {
+			item.classList.toggle("active", i === index);
+		});
 	});
 });
 

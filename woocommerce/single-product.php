@@ -120,6 +120,7 @@
 	}
 ?>
 <?php if ( $query->have_posts() ) : ?>
+<?php $gallery_posts = array(); // работы, для которых нужно модальное окно ?>
 <section class="archive-portfolio-section section-portfolio">
 	<div class="container">
 		<div class="row">
@@ -128,14 +129,14 @@
 			</div>
 		</div>
 		<div class="row g-4">
-			<?php while ( $query->have_posts() ) : $query->the_post(); ?>
+			<?php while ( $query->have_posts() ) : $query->the_post(); $gallery_posts[ get_the_ID() ] = get_the_title(); ?>
 			<div class="col-md-6 col-lg-4">
-				<a href="<?php echo get_post_type_archive_link('portfolio'); ?>">
+				<div data-bs-toggle="modal" data-bs-target="#portfolioModal<?php echo get_the_ID(); ?>" role="button" tabindex="0">
 					<div class="default-card services project-container-2 approximation">
 						<img src="<?php echo esc_url( get_post_meta( get_the_ID(), '_img-1', true ) ); ?>" class="img-fluid" alt="<?php echo esc_attr( get_the_title() ); ?>" loading="lazy" />
 						<h3><?php the_title(); ?></h3>
 					</div>
-				</a>
+				</div>
 			</div>
 			<?php endwhile; ?>
 		</div>
@@ -144,6 +145,7 @@
 		</div>
 	</div>
 </section>
+<?php get_template_part( 'template-parts/new-works/works-modals', null, array( 'gallery_posts' => $gallery_posts ) ); ?>
 <?php endif; ?>
 <?php wp_reset_postdata(); ?>
 <!-- /Section Portfolio -->

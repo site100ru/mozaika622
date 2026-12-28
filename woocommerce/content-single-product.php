@@ -121,11 +121,18 @@ $short_description_columns = $short_description ? array_chunk( $short_descriptio
 
 <?php if ( $slides ) : ?>
 <!-- Фото товара во весь экран. Открывается на выбранном фото (js/theme.js) -->
-<div class="modal fade photo-lightbox product-lightbox" id="productModal" tabindex="-1" aria-label="<?php the_title_attribute(); ?>" aria-hidden="true">
+<div class="modal photo-lightbox product-lightbox" id="productModal" tabindex="-1" data-bs-backdrop="false" aria-label="<?php the_title_attribute(); ?>" aria-hidden="true">
 	<div class="modal-dialog modal-fullscreen">
 		<div class="modal-content">
-			<button type="button" class="photo-lightbox-close position-fixed" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+			<button type="button" class="btn-close btn-close-white product-lightbox-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
 			<div id="productModalSlides" class="carousel slide">
+				<?php if ( count( $attachment_ids ) > 1 ) : ?>
+				<div class="carousel-indicators">
+					<?php foreach ( $attachment_ids as $n => $attachment_id ) : ?>
+					<button type="button" data-bs-target="#productModalSlides" data-bs-slide-to="<?php echo $n; ?>"<?php echo $n ? '' : ' class="active"'; ?> aria-label="Фото <?php echo $n + 1; ?>"></button>
+					<?php endforeach; ?>
+				</div>
+				<?php endif; ?>
 				<div class="carousel-inner h-100">
 					<?php foreach ( $attachment_ids as $n => $attachment_id ) : ?>
 					<div class="carousel-item h-100<?php echo $n ? '' : ' active'; ?>">

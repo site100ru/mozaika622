@@ -4104,6 +4104,13 @@ a:focus-visible .hover-image-card .image-hover {
 	max-height: 90vh;
 }
 
+.product-lightbox-close {
+	position: fixed;
+	top: 25px;
+	right: 25px;
+	z-index: 3;
+}
+
 .product-lightbox .carousel-control-prev-icon,
 .product-lightbox .carousel-control-next-icon {
 	width: 28px;
