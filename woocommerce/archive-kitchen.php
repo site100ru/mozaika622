@@ -43,7 +43,7 @@
 
 <!-- Home section -->
 <section class="site-wrap">
-	<div class="jobs-home-section home-bg-kitchen" style="background-image: url(<?php echo get_stylesheet_directory_uri(); ?>/img/pages/hero-kitchen-island.webp)"></div>
+	<div class="jobs-home-section home-bg-kitchen" style="background-image: url(<?php echo get_stylesheet_directory_uri(); ?>/img/pages/hero-kitchen-new.webp)"></div>
 
 	<?php get_template_part( 'template-parts/header-section/header-section' ); ?>
 
