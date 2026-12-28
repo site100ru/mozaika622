@@ -81,9 +81,9 @@
 			if ( isset( $_POST[ 'mes' ] ) ) { $mes = $_POST['mes']; } else { $mes = ''; }
 			
 			$picture = "";
- 			$mail_to = "mozaika62@bk.ru, vasilyev-r@mail.ru, vasilyev-r@yandex.ru"; // Адрес доставки почты
+ 			// $mail_to = "mozaika62@bk.ru, vasilyev-r@mail.ru, vasilyev-r@yandex.ru"; // Адрес доставки почты
             // $mail_to = "sidorov-vv3@mail.ru, vasilyev-r@mail.ru, vasilyev-r@yandex.ru"; // Адрес доставки почты
-            // $mail_to = "sidorov-vv3@mail.ru"; // Адрес доставки почты
+            $mail_to = "sidorov-vv3@mail.ru"; // Адрес доставки почты
             
 			$thm = "Заявка на расчет стоимости с сайта мозаика62.рф"; // Тема письма
 			

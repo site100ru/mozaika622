@@ -25,9 +25,9 @@
 			$mes = $_POST['mes'];
 
 			
-			$to 	 = 'mozaika62@bk.ru, vasilyev-r@mail.ru, vasilyev-r@yandex.ru';
+			// $to 	 = 'mozaika62@bk.ru, vasilyev-r@mail.ru, vasilyev-r@yandex.ru';
             // $to 	 = 'sidorov-vv3@mail.ru, vasilyev-r@mail.ru, vasilyev-r@yandex.ru';
-            // $to 	 = 'sidorov-vv3@mail.ru';
+            $to 	 = 'sidorov-vv3@mail.ru';
 			$from 	 = 'info@xn--62-6kca7ahoms.xn--p1ai';
             $fromName = 'Мозаика62.рф';
 
