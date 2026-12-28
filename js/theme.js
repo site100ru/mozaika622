@@ -124,3 +124,14 @@ function modalClose() {
     document.getElementById('message').style.display = 'none';
     document.getElementById('btn-close').style.display = 'none';
 }
+
+/**
+ * Окно с фото товара: открывается на том фото, по которому кликнули.
+ */
+document.addEventListener("show.bs.modal", function (e) {
+	if (e.target.id !== "productModal" || !e.relatedTarget) return;
+	var index = Number(e.relatedTarget.dataset.photo);
+	e.target.querySelectorAll(".carousel-item").forEach(function (item, i) {
+		item.classList.toggle("active", i === index);
+	});
+});

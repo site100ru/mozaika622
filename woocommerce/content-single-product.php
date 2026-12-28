@@ -67,7 +67,7 @@ $short_description_columns = $short_description ? array_chunk( $short_descriptio
 					<div class="d-grid gallery-grid">
 						<?php foreach ( $slide as $key => $attachment_id ) : ?>
 						<div class="gallery-img<?php echo $key == 0 ? ' gallery-img-main' : ''; ?> overflow-hidden">
-							<div class="single-product-img h-100">
+							<div class="single-product-img h-100" data-bs-toggle="modal" data-bs-target="#productModal" data-photo="<?php echo $index * 3 + $key; ?>" role="button" tabindex="0">
 								<img src="<?php echo wp_get_attachment_image_url( $attachment_id, 'full' ); ?>" class="d-block w-100 h-100"<?php echo ( $index == 0 && $key == 0 ) ? '' : ' loading="lazy"'; ?> alt="<?php echo esc_attr( get_the_title() ); ?>" />
 							</div>
 						</div>
@@ -118,6 +118,51 @@ $short_description_columns = $short_description ? array_chunk( $short_descriptio
 		<?php endif; ?>
 	</div>
 </section>
+
+<?php if ( $slides ) : ?>
+<!-- Фото товара: такое же окно, как у работ портфолио. Открывается на выбранном фото (js/theme.js) -->
+<div class="modal fade portfolio-modal" id="productModal" tabindex="-1" aria-label="<?php the_title_attribute(); ?>" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered portfolio-modal-dialog">
+		<div class="modal-content portfolio-modal-content">
+			<button type="button" class="portfolio-modal-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+			<div class="row g-4">
+				<div class="col-lg-7">
+					<div id="productModalSlides" class="carousel slide portfolio-modal-slider">
+						<div class="carousel-inner">
+							<?php foreach ( $attachment_ids as $n => $attachment_id ) : ?>
+							<div class="carousel-item<?php echo $n ? '' : ' active'; ?>">
+								<img src="<?php echo esc_url( wp_get_attachment_image_url( $attachment_id, 'full' ) ); ?>" class="portfolio-modal-img" alt="<?php the_title_attribute(); ?>" loading="lazy" />
+							</div>
+							<?php endforeach; ?>
+						</div>
+						<?php if ( count( $attachment_ids ) > 1 ) : ?>
+						<button class="photo-arrow photo-arrow-prev" type="button" data-bs-target="#productModalSlides" data-bs-slide="prev" aria-label="Предыдущее фото"></button>
+						<button class="photo-arrow photo-arrow-next" type="button" data-bs-target="#productModalSlides" data-bs-slide="next" aria-label="Следующее фото"></button>
+						<?php endif; ?>
+					</div>
+				</div>
+				<div class="col-lg-5">
+					<div class="portfolio-modal-info">
+						<h3 class="portfolio-modal-title"><?php the_title(); ?></h3>
+						<?php if ( trim( wp_strip_all_tags( $post->post_content ) ) !== '' ) : ?>
+						<?php echo mozaika_portfolio_modal_text( $post->ID ); ?>
+						<?php elseif ( $short_description ) : ?>
+						<div class="portfolio-modal-text">
+							<?php foreach ( $short_description as $line ) : ?>
+							<p><?php echo wp_kses_post( $line ); ?></p>
+							<?php endforeach; ?>
+						</div>
+						<?php endif; ?>
+						<button type="button" class="btn btn-lg btn-corporate-color-1 portfolio-modal-btn" data-bs-toggle="modal" data-bs-target="#callbackModal">
+							Хочу такую же модель
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<?php endif; ?>
 
 
 <?php do_action( 'woocommerce_after_single_product' ); ?>

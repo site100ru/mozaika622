@@ -2842,8 +2842,7 @@ footer {
 	cursor: pointer;
 }
 
-.about-slider .carousel-item::after,
-.single-product-gallery .single-product-img::after {
+.about-slider .carousel-item::after {
 	content: "";
 	position: absolute;
 	inset: 0;
@@ -2853,8 +2852,7 @@ footer {
 	pointer-events: none;
 }
 
-.about-slider .carousel-item:hover::after,
-.single-product-gallery .single-product-img:hover::after {
+.about-slider .carousel-item:hover::after {
 	opacity: 1;
 }
 
