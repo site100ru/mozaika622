@@ -58,9 +58,9 @@ $gallery_posts = array();
 					<?php $tab_index++; ?>
 				<?php endforeach; ?>
 
-				<!-- Ссылка на каталог -->
+				<!-- Ссылка на все работы -->
 				<li class="nav-item" role="presentation">
-					<a class="nav-link" href="<?php echo home_url('/каталог/'); ?>">Каталог</a>
+					<a class="nav-link" href="<?php echo home_url('/portfolio/'); ?>">Все работы</a>
 				</li>
 			</ul>
 		</div>
@@ -109,7 +109,7 @@ $gallery_posts = array();
 					</div>
 
 					<div class="mt-3 mt-lg-4 text-center">
-						<a href="<?php echo get_term_link($category); ?>" class="btn btn-lg btn-corporate-color-1 col-12 col-lg-auto">Смотреть работы</a>
+						<a href="<?php echo get_term_link($category); ?>" class="btn btn-lg btn-corporate-color-1 col-12 col-lg-auto">Все наши работы</a>
 					</div>
 				</div>
 				<?php $tab_index++; ?>
