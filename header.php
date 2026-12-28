@@ -14,8 +14,8 @@
 	<!-- Meta tags -->
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="<?php echo_description(); ?>" />
-	<meta property="og:description" content="<?php echo_description(); ?>" />
+	<meta name="description" content="<?php echo esc_attr( mozaika_meta_description() ); ?>" />
+	<meta property="og:description" content="<?php echo esc_attr( mozaika_meta_description() ); ?>" />
 	<meta name="keywords" content="<?php echo wp_get_document_title(); ?>" />
 	<meta property="og:locale" content="ru_RU" />
 	<meta property="og:type" content="website" />

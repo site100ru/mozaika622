@@ -306,10 +306,44 @@ function custom_robots_txt($output)
 	$output .= "Disallow: *?filter_*\n";
 	$output .= "Disallow: *filter_*\n";
 	$output .= "Disallow: */page/*\n\n";
-	$output .= "https://мозаика62.рф/sitemap.xml";
+	$output .= "Sitemap: https://xn--62-6kca7ahoms.xn--p1ai/sitemap.xml\n"; // мозаика62.рф — в robots.txt кириллица не допускается
 	return $output;
 }
 /*** END ДЕЛАЕМ ФАЙЛ ROBOTS.TXT ***/
+
+/**
+ * Описание страницы (meta description) для header.php.
+ * Берёт echo_description() родительской темы; если там пусто — «Отрывок» не заполнен — подставляет текст ниже.
+ */
+function mozaika_meta_description() {
+	ob_start();
+	echo_description();
+	$text = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( ob_get_clean() ) ) );
+
+	if ( is_post_type_archive( 'portfolio' ) ) {
+		$text = 'Наши работы: фото кухонь и шкафов на заказ, выполненных салоном «Мозаика» в Рязани.';
+	} elseif ( is_product_category() ) {
+		// Только описание самой категории: родительская тема на сервере приклеивает к нему текст другой категории
+		$term = get_queried_object();
+		$text = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( $term->description ) ) );
+		if ( '' === $text ) {
+			$text = $term->name . ' — ' . get_bloginfo( 'name' );
+		}
+	} elseif ( '' === $text ) {
+		$defaults = array(
+			'каталог'    => 'Каталог мебели на заказ в Рязани: кухни, шкафы-купе и распашные шкафы по вашим размерам. Салон «Мозаика».',
+			'контакты'   => 'Контакты салона мебели «Мозаика» в Рязани: адрес, телефоны и время работы.',
+			'распродажа' => 'Распродажа мебели в салоне «Мозаика» в Рязани: кухни и шкафы со скидкой.',
+		);
+		$slug = is_page() ? urldecode( get_queried_object()->post_name ) : '';
+		if ( is_shop() ) {
+			$slug = 'каталог';
+		}
+		$text = $defaults[ $slug ] ?? get_bloginfo( 'name' );
+	}
+
+	return $text;
+}
 
 /*** Отключаем «Иконку сайта» из админки — фавикон задаётся в header.php ***/
 remove_action( 'wp_head', 'wp_site_icon', 99 );
