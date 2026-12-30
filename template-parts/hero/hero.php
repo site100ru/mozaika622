@@ -12,7 +12,7 @@
 	<?php get_template_part( 'template-parts/header-section/header-section', null, [ 'variant' => 'home' ] ); ?>
 	<!-- /Header -->
 
-	<div id="homeCarousel" class="carousel slide carousel-fade home-carousel" data-bs-ride="carousel" data-bs-interval="6000">
+	<div id="homeCarousel" class="carousel slide carousel-fade home-carousel" data-bs-ride="carousel" data-bs-interval="6000" data-bs-pause="false">
 		<div class="carousel-inner position-absolute top-0 end-0 bottom-0 start-0 z-0">
 			<div class="carousel-item active" data-title="Джина" style="background-image: url(<?php echo get_stylesheet_directory_uri(); ?>/img/home/hero-dzhina.webp)"></div>
 			<div class="carousel-item" data-title="Аккорд" style="background-image: url(<?php echo get_stylesheet_directory_uri(); ?>/img/home/hero-akkord.webp)"></div>
