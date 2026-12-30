@@ -31,42 +31,16 @@
 						</div>
 
 						<div class="review-header d-flex align-items-center gap-2">
-							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/ico/review-1.webp" alt="Валерия Козлова" class="review-photo flex-shrink-0 rounded-circle object-fit-cover bg-white" width="52" height="52" loading="lazy" />
+							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/ico/review-4.webp" alt="Кристина" class="review-photo flex-shrink-0 rounded-circle object-fit-cover bg-white" width="52" height="52" loading="lazy" />
 							<div class="review-info">
-								<p class="review-title fw-medium">Валерия Козлова</p>
-								<p class="review-date text-secondary">4 января 2026</p>
+								<p class="review-title fw-medium">Кристина</p>
+								<p class="review-date text-secondary">25 декабря 2026</p>
 							</div>
 						</div>
 
 						<div class="review-text">
 							<p class="review-description text-body-secondary">
-								Отличный магазин! Огромный выбор мебели на любой вкус, цвет и бюджет. Купили кровать - качество сборки и ткани на высоте. Идеально вписался в интерьер, больше спасибо!
-							</p>
-						</div>
-					</div>
-				</div>
-
-				<div class="col-lg-4">
-					<div class="review-card d-flex flex-column gap-3 h-100 p-3 bg-body-tertiary">
-						<div class="review-rating d-flex gap-1">
-							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/ico-star.svg" alt="" />
-							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/ico-star.svg" alt="" />
-							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/ico-star.svg" alt="" />
-							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/ico-star.svg" alt="" />
-							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/ico-star.svg" alt="" />
-						</div>
-
-						<div class="review-header d-flex align-items-center gap-2">
-							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/ico/review-2.webp" alt="Зарина Давлетшина" class="review-photo flex-shrink-0 rounded-circle object-fit-cover bg-white" width="52" height="52" loading="lazy" />
-							<div class="review-info">
-								<p class="review-title fw-medium">Зарина Давлетшина</p>
-								<p class="review-date text-secondary">26 декабря 2025</p>
-							</div>
-						</div>
-
-						<div class="review-text">
-							<p class="review-description text-body-secondary">
-								Отличный магазин с большим выбором качественной и стильной мебели. Консультанты помогли подобрать оптимальный вариант, доставка и сборка прошли быстро и аккуратно...
+								Заказывала мебель в ванну. Все выполнено в срок. Вся команда сотрудников работает как единый механизм. Профессионализм от менеджера до сборщика выше всяких похвал...
 								<a href="https://yandex.ru/profile/89191942001" target="_blank">Еще</a>
 							</p>
 						</div>
@@ -84,16 +58,43 @@
 						</div>
 
 						<div class="review-header d-flex align-items-center gap-2">
-							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/ico/review-3.webp" alt="Наталия Лисаченко" class="review-photo flex-shrink-0 rounded-circle object-fit-cover bg-white" width="52" height="52" loading="lazy" />
+							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/ico/review-5.webp" alt="Антон Б." class="review-photo flex-shrink-0 rounded-circle object-fit-cover bg-white" width="52" height="52" loading="lazy" />
 							<div class="review-info">
-								<p class="review-title fw-medium">Наталия Лисаченко</p>
-								<p class="review-date text-secondary">9 ноября 2025</p>
+								<p class="review-title fw-medium">Антон Б.</p>
+								<p class="review-date text-secondary">31 октября 2026</p>
 							</div>
 						</div>
 
 						<div class="review-text">
 							<p class="review-description text-body-secondary">
-								Идеальный магазин мебели. Покупала кухню домой, все рассказали и показали. Персонал очень вежливый. Кухню сделали качественно и красиво. Всем довольна!
+								Отличное место! Заказываем там не первый раз много различной мебели. Дизайнер Ольга быстро спроектировала проект. За что ей огромная благодарность. Вообщем советую. Быстро, качественно, недорого
+							</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-lg-4">
+					<div class="review-card d-flex flex-column gap-3 h-100 p-3 bg-body-tertiary">
+						<div class="review-rating d-flex gap-1">
+							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/ico-star.svg" alt="" />
+							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/ico-star.svg" alt="" />
+							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/ico-star.svg" alt="" />
+							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/ico-star.svg" alt="" />
+							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/home/ico-star.svg" alt="" />
+						</div>
+
+						<div class="review-header d-flex align-items-center gap-2">
+							<img src="<?php echo get_stylesheet_directory_uri(); ?>/img/ico/review-6.webp" alt="Руслан Аев" class="review-photo flex-shrink-0 rounded-circle object-fit-cover bg-white" width="52" height="52" loading="lazy" />
+							<div class="review-info">
+								<p class="review-title fw-medium">Руслан Аев</p>
+								<p class="review-date text-secondary">22 октября 2026</p>
+							</div>
+						</div>
+
+						<div class="review-text">
+							<p class="review-description text-body-secondary">
+								Спасибо всей вашей команде за очередную идеальную кухню! А Ольге отдельное огромное спасибо: с ней процесс вообще не вызывает стресса, всё понятно и спокойно...
+								<a href="https://yandex.ru/profile/89191942001" target="_blank">Еще</a>
 							</p>
 						</div>
 					</div>

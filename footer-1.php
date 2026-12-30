@@ -186,7 +186,7 @@ $nd_footer_index     = 0;
 				<p class="copyright"><a href="<?php echo home_url('/публичная-оферта/'); ?>">Публичная оферта</a></p>
 			</div>
 			<div class="col-12 d-flex flex-column flex-lg-row align-items-center justify-content-between">
-				<p class="copyright">ИП Новичков Владимир Антонович <br class="d-lg-none" />ИНН 62300993201 ОГРН 324620000044796</p>
+				<p class="copyright">ИП Моисеева Вера Николаевна <br class="d-lg-none" />ИНН 623002932934 ОГРНИП 326620000067782</p>
 				<p class="copyright">Создание, продвижение и поддержка: <a href="https://site100.ru" target="_blank" class="text-decoration-underline">site100.ru</a></p>
 			</div>
 		</div>
